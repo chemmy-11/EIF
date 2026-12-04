@@ -1,0 +1,14 @@
+{
+  "side": "PC1",
+  "physical_board": "B",
+  "role": "A",
+  "vio_select": 1,
+  "config_id": "A55A",
+  "local_ip": "10.10.0.1",
+  "peer_ip": "10.10.0.2",
+  "host_mac": "08-3C-03-A0-26-96",
+  "board_mac": "02-00-00-00-0A-01",
+  "prefix_length": 24,
+  "mtu": 1500,
+  "udp_dst_port": 47001
+}

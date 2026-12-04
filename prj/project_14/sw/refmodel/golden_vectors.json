@@ -1,0 +1,2742 @@
+{
+  "aurora_width": 64,
+  "byte_order": "little",
+  "contract": "prj14_internal_record_v1",
+  "crc_init": "0xFFFFFFFF",
+  "crc_len": 4,
+  "crc_poly_reversed": "0xEDB88320",
+  "crc_xorout": "0xFFFFFFFF",
+  "generator": "record_ref.py",
+  "generator_sha256": "0874889dee695580fd55cfc929b87bcd182b392049e79c53fdd2f01e442f84f2",
+  "header_len": 16,
+  "magic": "0xA5C3",
+  "max_payload": 2048,
+  "vectors": {
+    "G10_hello_B": {
+      "beat_count": 4,
+      "crc32": "0x4FD439BA",
+      "header_hex": "c3a50101cdab00000000000008000000",
+      "payload_len": 8,
+      "record_len": 28,
+      "record_sha256": "a08f3d7d718d61a69040a73a510dd18735f4119c8f11498e68f990e803b12566",
+      "seq": 0,
+      "session": 43981,
+      "type": "HELLO",
+      "words": [
+        {
+          "data": "0x0000ABCD0101A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000000800000000",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x000000BEEF000101",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x000000004FD439BA",
+          "keep": "0x0F"
+        }
+      ]
+    },
+    "G11_credit_32": {
+      "beat_count": 3,
+      "crc32": "0x5A47469E",
+      "header_hex": "c3a50102cdab00002000000000000000",
+      "payload_len": 0,
+      "record_len": 20,
+      "record_sha256": "59c6da822fd6f98657ffbbb2207381cef9be85130b27d16aceccd52480745255",
+      "seq": 32,
+      "session": 43981,
+      "type": "CREDIT",
+      "words": [
+        {
+          "data": "0x0000ABCD0201A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000000000000020",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x000000005A47469E",
+          "keep": "0x0F"
+        }
+      ]
+    },
+    "G12_ack_1000": {
+      "beat_count": 3,
+      "crc32": "0x1F7AD904",
+      "header_hex": "c3a50103cdab0000e803000000000000",
+      "payload_len": 0,
+      "record_len": 20,
+      "record_sha256": "6b9c4bd8e0c5e8aef562f544e98f30f7720d527d4b0f867bdfe5e116f0b0411b",
+      "seq": 1000,
+      "session": 43981,
+      "type": "ACK",
+      "words": [
+        {
+          "data": "0x0000ABCD0301A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00000000000003E8",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x000000001F7AD904",
+          "keep": "0x0F"
+        }
+      ]
+    },
+    "G13_bye": {
+      "beat_count": 3,
+      "crc32": "0x03D4FB15",
+      "header_hex": "c3a50104cdab00000000000000000000",
+      "payload_len": 0,
+      "record_len": 20,
+      "record_sha256": "b9486f8562037d11a426d1ea4669327dd7e82b4a6a6f97439f3f739dc65b8ead",
+      "seq": 0,
+      "session": 43981,
+      "type": "BYE",
+      "words": [
+        {
+          "data": "0x0000ABCD0401A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000000000000000",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000000003D4FB15",
+          "keep": "0x0F"
+        }
+      ]
+    },
+    "G1_data_20B": {
+      "beat_count": 5,
+      "crc32": "0xD522663A",
+      "header_hex": "c3a50100110000000000000014000000",
+      "payload_len": 20,
+      "payload_sha256": "9fe88892fd9e56946ce3e23a4afd3406e3ddf06549eeaae435db4032c141c450",
+      "record_len": 40,
+      "record_sha256": "076a78f05dc0c3eaf2bbfeb6c4807f3b2f5efed87303ccb445b1f8c690561dce",
+      "seq": 0,
+      "session": 17,
+      "type": "DATA",
+      "words": [
+        {
+          "data": "0x000000110001A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000001400000000",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB5A89B8E8174675A",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1D1003F6E9DCCFC2",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD522663A5144372A",
+          "keep": "0xFF"
+        }
+      ]
+    },
+    "G2_data_64B": {
+      "beat_count": 11,
+      "crc32": "0x07E027FC",
+      "header_hex": "c3a50100220000000000000040000000",
+      "payload_len": 64,
+      "payload_sha256": "925db9bde43d537cacfa819e0a5f5ff8cb6abec2d974cf4c4249131ffa95dda0",
+      "record_len": 84,
+      "record_sha256": "bc63c9663312ad9e7e95f9fc2ab41c4fd87931fa9eb72cd6c8a456fde256c772",
+      "seq": 0,
+      "session": 34,
+      "type": "DATA",
+      "words": [
+        {
+          "data": "0x000000220001A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000004000000000",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB5A89B8E8174675A",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1D1003F6E9DCCFC2",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x85786B5E5144372A",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xEDE0D3C6B9AC9F92",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x55483B2E211407FA",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xBDB0A396897C6F62",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x25180BFEF1E4D7CA",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x8D807366594C3F32",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000000007E027FC",
+          "keep": "0x0F"
+        }
+      ]
+    },
+    "G3_data_1200B": {
+      "beat_count": 153,
+      "crc32": "0xAD2C6960",
+      "header_hex": "c3a501003300000007000000b0040000",
+      "payload_len": 1200,
+      "payload_sha256": "b699e732bbdd26eb1ec1f1a57c5f2f2e38d647b137d1ede6850b11ae33bfe855",
+      "record_len": 1220,
+      "record_sha256": "f29c5fc5f7e860aa09f02dcbc6073b0165ade29308a58740a77e0f6b6613cd06",
+      "seq": 7,
+      "session": 51,
+      "type": "DATA",
+      "words": [
+        {
+          "data": "0x000000330001A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x000004B000000007",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00000000AD2C6960",
+          "keep": "0x0F"
+        }
+      ]
+    },
+    "G4_data_1472B": {
+      "beat_count": 187,
+      "crc32": "0x2E37E7A8",
+      "header_hex": "c3a5010044000000ffffffffc0050000",
+      "payload_len": 1472,
+      "payload_sha256": "907ce54c8fa5d6f23697dd6ca6405dcf83b1d173b1f44bd8dbbff3fd4e4f53b6",
+      "record_len": 1492,
+      "record_sha256": "047494ead90cad84131be6400b36f0b90981aa3f2d254030e01442535df63dda",
+      "seq": 4294967295,
+      "session": 68,
+      "type": "DATA",
+      "words": [
+        {
+          "data": "0x000000440001A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x000005C0FFFFFFFF",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x584B3E3124170AFD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC0B3A6998C7F7265",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x281B0E01F4E7DACD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x908376695C4F4235",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF8EBDED1C4B7AA9D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x605346392C1F1205",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC8BBAEA194877A6D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x30231609FCEFE2D5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x988B7E7164574A3D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00F3E6D9CCBFB2A5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x685B4E4134271A0D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD0C3B6A99C8F8275",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x382B1E1104F7EADD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA09386796C5F5245",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x08FBEEE1D4C7BAAD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x706356493C2F2215",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD8CBBEB1A4978A7D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x403326190CFFF2E5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA89B8E8174675A4D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1003F6E9DCCFC2B5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x786B5E5144372A1D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE0D3C6B9AC9F9285",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x483B2E211407FAED",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB0A396897C6F6255",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x180BFEF1E4D7CABD",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x807366594C3F3225",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE8DBCEC1B4A79A8D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x504336291C0F02F5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB8AB9E9184776A5D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x201306F9ECDFD2C5",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x887B6E6154473A2D",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF0E3D6C9BCAFA295",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x000000002E37E7A8",
+          "keep": "0x0F"
+        }
+      ]
+    },
+    "G5_tail_5B": {
+      "beat_count": 6,
+      "crc32": "0x9F24947D",
+      "header_hex": "c3a50100550000003930000019000000",
+      "payload_len": 25,
+      "payload_sha256": "e9c5ea206e5cd8a62b66df8da872bd12b88b86328008ffd6039c1b0db351c183",
+      "record_len": 45,
+      "record_sha256": "9d8a419794305d0d68f405018e9cfde1ff8a875bd7439d12b45d51937977e554",
+      "seq": 12345,
+      "session": 85,
+      "type": "DATA",
+      "words": [
+        {
+          "data": "0x000000550001A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000001900003039",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x2A1D1003F6E9DCCF",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x9285786B5E514437",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xFAEDE0D3C6B9AC9F",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000009F24947D07",
+          "keep": "0x1F"
+        }
+      ]
+    },
+    "G6_data_2048B": {
+      "beat_count": 259,
+      "crc32": "0xF3D7A66B",
+      "header_hex": "c3a50100660000006300000000080000",
+      "payload_len": 2048,
+      "payload_sha256": "ea316bfcbd132e3479f622fe5ebcbf09285d5c9d68cfaa0a061890fb625b7910",
+      "record_len": 2068,
+      "record_sha256": "6fed42513a84c54fe8c5577b152221e9954c8b43fe6f650e2bcea3bc99750335",
+      "seq": 99,
+      "session": 102,
+      "type": "DATA",
+      "words": [
+        {
+          "data": "0x000000660001A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000080000000063",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xECDFD2C5B8AB9E91",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x54473A2D201306F9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xBCAFA295887B6E61",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x24170AFDF0E3D6C9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x8C7F7265584B3E31",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF4E7DACDC0B3A699",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x5C4F4235281B0E01",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC4B7AA9D90837669",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x2C1F1205F8EBDED1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x94877A6D60534639",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xFCEFE2D5C8BBAEA1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x64574A3D30231609",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xCCBFB2A5988B7E71",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x34271A0D00F3E6D9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x9C8F8275685B4E41",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x04F7EADDD0C3B6A9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x6C5F5245382B1E11",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD4C7BAADA0938679",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x3C2F221508FBEEE1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA4978A7D70635649",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0CFFF2E5D8CBBEB1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x74675A4D40332619",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xDCCFC2B5A89B8E81",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x44372A1D1003F6E9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xAC9F9285786B5E51",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1407FAEDE0D3C6B9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x7C6F6255483B2E21",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE4D7CABDB0A39689",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x4C3F3225180BFEF1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB4A79A8D80736659",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1C0F02F5E8DBCEC1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x84776A5D50433629",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xECDFD2C5B8AB9E91",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x54473A2D201306F9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xBCAFA295887B6E61",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x24170AFDF0E3D6C9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x8C7F7265584B3E31",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF4E7DACDC0B3A699",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x5C4F4235281B0E01",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC4B7AA9D90837669",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x2C1F1205F8EBDED1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x94877A6D60534639",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xFCEFE2D5C8BBAEA1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x64574A3D30231609",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xCCBFB2A5988B7E71",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x34271A0D00F3E6D9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x9C8F8275685B4E41",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x04F7EADDD0C3B6A9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x6C5F5245382B1E11",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD4C7BAADA0938679",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x3C2F221508FBEEE1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA4978A7D70635649",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0CFFF2E5D8CBBEB1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x74675A4D40332619",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xDCCFC2B5A89B8E81",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x44372A1D1003F6E9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xAC9F9285786B5E51",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1407FAEDE0D3C6B9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x7C6F6255483B2E21",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE4D7CABDB0A39689",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x4C3F3225180BFEF1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB4A79A8D80736659",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1C0F02F5E8DBCEC1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x84776A5D50433629",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xECDFD2C5B8AB9E91",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x54473A2D201306F9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xBCAFA295887B6E61",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x24170AFDF0E3D6C9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x8C7F7265584B3E31",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF4E7DACDC0B3A699",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x5C4F4235281B0E01",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC4B7AA9D90837669",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x2C1F1205F8EBDED1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x94877A6D60534639",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xFCEFE2D5C8BBAEA1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x64574A3D30231609",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xCCBFB2A5988B7E71",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x34271A0D00F3E6D9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x9C8F8275685B4E41",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x04F7EADDD0C3B6A9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x6C5F5245382B1E11",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD4C7BAADA0938679",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x3C2F221508FBEEE1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA4978A7D70635649",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0CFFF2E5D8CBBEB1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x74675A4D40332619",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xDCCFC2B5A89B8E81",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x44372A1D1003F6E9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xAC9F9285786B5E51",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1407FAEDE0D3C6B9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x7C6F6255483B2E21",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE4D7CABDB0A39689",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x4C3F3225180BFEF1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB4A79A8D80736659",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1C0F02F5E8DBCEC1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x84776A5D50433629",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xECDFD2C5B8AB9E91",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x54473A2D201306F9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xBCAFA295887B6E61",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x24170AFDF0E3D6C9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x8C7F7265584B3E31",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF4E7DACDC0B3A699",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x5C4F4235281B0E01",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC4B7AA9D90837669",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x2C1F1205F8EBDED1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x94877A6D60534639",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xFCEFE2D5C8BBAEA1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x64574A3D30231609",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xCCBFB2A5988B7E71",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x34271A0D00F3E6D9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x9C8F8275685B4E41",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x04F7EADDD0C3B6A9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x6C5F5245382B1E11",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD4C7BAADA0938679",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x3C2F221508FBEEE1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA4978A7D70635649",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0CFFF2E5D8CBBEB1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x74675A4D40332619",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xDCCFC2B5A89B8E81",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x44372A1D1003F6E9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xAC9F9285786B5E51",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1407FAEDE0D3C6B9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x7C6F6255483B2E21",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE4D7CABDB0A39689",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x4C3F3225180BFEF1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB4A79A8D80736659",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1C0F02F5E8DBCEC1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x84776A5D50433629",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xECDFD2C5B8AB9E91",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x54473A2D201306F9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xBCAFA295887B6E61",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x24170AFDF0E3D6C9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x8C7F7265584B3E31",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF4E7DACDC0B3A699",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x5C4F4235281B0E01",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC4B7AA9D90837669",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x2C1F1205F8EBDED1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x94877A6D60534639",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xFCEFE2D5C8BBAEA1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x64574A3D30231609",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xCCBFB2A5988B7E71",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x34271A0D00F3E6D9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x9C8F8275685B4E41",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x04F7EADDD0C3B6A9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x6C5F5245382B1E11",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD4C7BAADA0938679",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x3C2F221508FBEEE1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA4978A7D70635649",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0CFFF2E5D8CBBEB1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x74675A4D40332619",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xDCCFC2B5A89B8E81",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x44372A1D1003F6E9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xAC9F9285786B5E51",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1407FAEDE0D3C6B9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x7C6F6255483B2E21",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE4D7CABDB0A39689",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x4C3F3225180BFEF1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB4A79A8D80736659",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1C0F02F5E8DBCEC1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x84776A5D50433629",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xECDFD2C5B8AB9E91",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x54473A2D201306F9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xBCAFA295887B6E61",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x24170AFDF0E3D6C9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x8C7F7265584B3E31",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF4E7DACDC0B3A699",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x5C4F4235281B0E01",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC4B7AA9D90837669",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x2C1F1205F8EBDED1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x94877A6D60534639",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xFCEFE2D5C8BBAEA1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x64574A3D30231609",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xCCBFB2A5988B7E71",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x34271A0D00F3E6D9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x9C8F8275685B4E41",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x04F7EADDD0C3B6A9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x6C5F5245382B1E11",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD4C7BAADA0938679",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x3C2F221508FBEEE1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA4978A7D70635649",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0CFFF2E5D8CBBEB1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x74675A4D40332619",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xDCCFC2B5A89B8E81",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x44372A1D1003F6E9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xAC9F9285786B5E51",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1407FAEDE0D3C6B9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x7C6F6255483B2E21",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE4D7CABDB0A39689",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x4C3F3225180BFEF1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB4A79A8D80736659",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1C0F02F5E8DBCEC1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x84776A5D50433629",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xECDFD2C5B8AB9E91",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x54473A2D201306F9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xBCAFA295887B6E61",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x24170AFDF0E3D6C9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x8C7F7265584B3E31",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF4E7DACDC0B3A699",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x5C4F4235281B0E01",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC4B7AA9D90837669",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x2C1F1205F8EBDED1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x94877A6D60534639",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xFCEFE2D5C8BBAEA1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x64574A3D30231609",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xCCBFB2A5988B7E71",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x34271A0D00F3E6D9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x9C8F8275685B4E41",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x04F7EADDD0C3B6A9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x6C5F5245382B1E11",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD4C7BAADA0938679",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x3C2F221508FBEEE1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA4978A7D70635649",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0CFFF2E5D8CBBEB1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x74675A4D40332619",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xDCCFC2B5A89B8E81",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x44372A1D1003F6E9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xAC9F9285786B5E51",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1407FAEDE0D3C6B9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x7C6F6255483B2E21",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE4D7CABDB0A39689",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x4C3F3225180BFEF1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB4A79A8D80736659",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1C0F02F5E8DBCEC1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x84776A5D50433629",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xECDFD2C5B8AB9E91",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x54473A2D201306F9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xBCAFA295887B6E61",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x24170AFDF0E3D6C9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x8C7F7265584B3E31",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xF4E7DACDC0B3A699",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x5C4F4235281B0E01",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xC4B7AA9D90837669",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x2C1F1205F8EBDED1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x94877A6D60534639",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xFCEFE2D5C8BBAEA1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x64574A3D30231609",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xCCBFB2A5988B7E71",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x34271A0D00F3E6D9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x9C8F8275685B4E41",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x04F7EADDD0C3B6A9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x6C5F5245382B1E11",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xD4C7BAADA0938679",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x3C2F221508FBEEE1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xA4978A7D70635649",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0CFFF2E5D8CBBEB1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x74675A4D40332619",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xDCCFC2B5A89B8E81",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x44372A1D1003F6E9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xAC9F9285786B5E51",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1407FAEDE0D3C6B9",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x7C6F6255483B2E21",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xE4D7CABDB0A39689",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x4C3F3225180BFEF1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0xB4A79A8D80736659",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x1C0F02F5E8DBCEC1",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x84776A5D50433629",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x00000000F3D7A66B",
+          "keep": "0x0F"
+        }
+      ]
+    },
+    "G7_a2_1200B": {
+      "crc32": "0xC0635F07",
+      "ip_sha256": "3c6b3e41578b8b34090ea7bf757f36b3a97b3f1ceab6878235c4366aaf0772ed",
+      "ip_total_len": 1228,
+      "kind": "ipv4_udp_frame_in_record",
+      "record_len": 1248,
+      "record_sha256": "34156b34f1231979f7d0b550156f7c1261f6d9e4e70636800a843b4b71b80db7",
+      "udp_payload": 1200
+    },
+    "G8_mtu_1472B": {
+      "crc32": "0x9E578E63",
+      "ip_sha256": "403aa6b7e4e110f8618db23d74b5e3c0089c256202009da81feedc97f0a5b609",
+      "ip_total_len": 1500,
+      "kind": "ipv4_udp_frame_in_record",
+      "record_len": 1520,
+      "record_sha256": "fa08017ae70ac1fbe81f7cdadef595af544347d59d21b266b55c4b253a352ca6",
+      "udp_payload": 1472
+    },
+    "G9_hello_A": {
+      "beat_count": 4,
+      "crc32": "0x0B2C904B",
+      "header_hex": "c3a50101cdab00000000000008000000",
+      "payload_len": 8,
+      "record_len": 28,
+      "record_sha256": "75337c98264ad90ba61cb01d2f3d7e70e609026fac724e4e9a04bf5f5d9189b9",
+      "seq": 0,
+      "session": 43981,
+      "type": "HELLO",
+      "words": [
+        {
+          "data": "0x0000ABCD0101A5C3",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000000800000000",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x0000001400000100",
+          "keep": "0xFF"
+        },
+        {
+          "data": "0x000000000B2C904B",
+          "keep": "0x0F"
+        }
+      ]
+    },
+    "crc32_123456789": {
+      "crc32": "0xCBF43926",
+      "input_ascii": "123456789",
+      "input_hex": "313233343536373839",
+      "note": "\u6807\u51c6 CRC-32 \u81ea\u8bc1\u5411\u91cf\uff1bRTL \u4e0e\u8f6f\u4ef6\u4efb\u4e00\u4fa7\u7b97\u9519\u90fd\u4f1a\u5728\u8fd9\u91cc\u66b4\u9732"
+    }
+  },
+  "version": 1
+}

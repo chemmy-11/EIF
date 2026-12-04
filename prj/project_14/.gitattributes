@@ -1,0 +1,8 @@
+# Preserve actual build-input bytes in Windows and Linux checkouts.
+rtl/** -text
+ip/** -text
+xdc/** -text
+scripts/build_r1.tcl -text
+scripts/create_project.tcl -text
+vendor/verilog-ethernet/rtl/*.v -text
+vendor/verilog-ethernet/COPYING -text
