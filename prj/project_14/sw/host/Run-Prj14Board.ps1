@@ -6,9 +6,10 @@ param(
     [Parameter(Mandatory)][string]$LogFile,
     [string]$HwServer = 'localhost:3121',
     [string]$Vivado = 'D:/Xilinx/Vivado/2023.1/bin/vivado.bat',
-    [string]$KitRoot = (Join-Path $PSScriptRoot '../..')
+    [string]$KitRoot
 )
 $ErrorActionPreference = 'Stop'
+if (-not $KitRoot) { $KitRoot = Join-Path $PSScriptRoot '../..' }
 $KitRoot = (Resolve-Path -LiteralPath $KitRoot).Path
 $LogFile = [IO.Path]::GetFullPath($LogFile)
 if (Test-Path -LiteralPath $LogFile) { throw "Log already exists: $LogFile" }

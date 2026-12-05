@@ -1,6 +1,7 @@
 ﻿[CmdletBinding()]
-param([string]$KitRoot = (Join-Path $PSScriptRoot '../..'))
+param([string]$KitRoot)
 $ErrorActionPreference = 'Stop'
+if (-not $KitRoot) { $KitRoot = Join-Path $PSScriptRoot '../..' }
 $Root = (Resolve-Path -LiteralPath $KitRoot).Path.TrimEnd([char[]]@('\','/'))
 $Prefix = $Root + [IO.Path]::DirectorySeparatorChar
 $Manifest = Join-Path $Root 'SHA256SUMS.txt'
