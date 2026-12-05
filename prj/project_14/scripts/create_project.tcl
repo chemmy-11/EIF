@@ -119,6 +119,14 @@ set_property -dict [list CONFIG.C_NUM_PROBE_IN 4 CONFIG.C_NUM_PROBE_OUT 0 \
                         CONFIG.C_PROBE_IN0_WIDTH 32 CONFIG.C_PROBE_IN1_WIDTH 160 \
                         CONFIG.C_PROBE_IN2_WIDTH 160 CONFIG.C_PROBE_IN3_WIDTH 160] $vio_mac
 generate_target all $vio_mac
+# Calibration requests and readbacks stay in clk_init.
+create_ip -name vio -vendor xilinx.com -library ip -version 3.0 -module_name vio_rxcal
+set vio_rxcal [get_ips vio_rxcal]
+set_property -dict [list CONFIG.C_NUM_PROBE_IN 4 CONFIG.C_NUM_PROBE_OUT 2 \
+                        CONFIG.C_PROBE_IN0_WIDTH 32 CONFIG.C_PROBE_IN1_WIDTH 45 \
+                        CONFIG.C_PROBE_IN2_WIDTH 45 CONFIG.C_PROBE_IN3_WIDTH 45 \
+                        CONFIG.C_PROBE_OUT0_WIDTH 45 CONFIG.C_PROBE_OUT1_WIDTH 3] $vio_rxcal
+generate_target all $vio_rxcal
 puts "VIO_GEN_OK"
 update_compile_order -fileset sources_1
 puts "COMPILE_ORDER_UPDATED_VIO"

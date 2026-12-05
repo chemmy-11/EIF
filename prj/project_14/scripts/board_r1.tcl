@@ -135,10 +135,7 @@ proc capture_snapshot {aur mac} {
     }
 }
 
-proc board_r1 {action server serial ltx bit role} {
-    if {[version -short] ne "2023.1"} { error "Use Vivado 2023.1" }
-    if {![regexp {^[0-9]{12}$} $serial]} { error "Provide the exact 12-digit cable serial" }
-    if {$action ni {program role status snapshot}} { error "Unknown action $action" }
+proc connect_prj14_board {action server serial ltx bit} {
     foreach file [list $bit $ltx] {
         if {![file isfile $file]} { error "Missing $file" }
     }
@@ -161,6 +158,14 @@ proc board_r1 {action server serial ltx bit role} {
         program_hw_devices $device
     }
     refresh_hw_device $device
+    return [list $target $device]
+}
+
+proc board_r1 {action server serial ltx bit role} {
+    if {[version -short] ne "2023.1"} { error "Use Vivado 2023.1" }
+    if {![regexp {^[0-9]{12}$} $serial]} { error "Provide the exact 12-digit cable serial" }
+    if {$action ni {program role status snapshot}} { error "Unknown action $action" }
+    lassign [connect_prj14_board $action $server $serial $ltx $bit] target device
     set aur [find_vio $device u_vio]
     set live [wait_live_status $aur]
     switch $action {

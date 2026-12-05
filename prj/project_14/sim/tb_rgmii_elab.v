@@ -1,8 +1,6 @@
 `timescale 1ns/1ps
 // Elaboration + primitive-configuration bench for rgmii_if.
-// Purpose: prove the primitive instances (MMCME4_ADV divider set, IDELAYCTRL 200MHz,
-// IDELAYE3 fixed ps, IDDRE1/ODDRE1 DDR) elaborate and that the behavioural unisim
-// models actually LOCK / assert RDY. It does NOT check RGMII data pairing.
+// Check primitive elaboration and the default calibration startup sequence.
 module tb_rgmii_elab;
 
     reg rxc = 1'b0;
@@ -19,14 +17,19 @@ module tb_rgmii_elab;
     wire       gclk;
     wire [7:0] grxd;
     wire       gdv, ger;
-    wire       idly_rdy, locked;
+    reg cfg_clk = 0;
+    always #5 cfg_clk = ~cfg_clk;
+    wire [31:0] cfg_status;
+    wire [44:0] initial_taps;
     reg  [7:0] gtxd   = 8'd0;
     reg        gtxen  = 1'b0;
     reg        gtxer  = 1'b0;
 
-    rgmii_if #(.PHASE_RX(90.0), .IDLY_PS(0)) u_dut (
+    rgmii_if u_dut (
         .clk_ref300   (ref300),
+        .ref_locked   (!rst),
         .rst          (rst),
+        .rst_mac      (rst),
         .rgmii_rxc    (rxc),
         .rgmii_rxd    (rxd),
         .rgmii_rx_ctl (rx_ctl),
@@ -40,8 +43,9 @@ module tb_rgmii_elab;
         .gmii_txd     (gtxd),
         .gmii_tx_en   (gtxen),
         .gmii_tx_er   (gtxer),
-        .idelay_rdy   (idly_rdy),
-        .mmcm_locked  (locked)
+        .rx_rise (), .rx_fall (),
+        .cfg_clk (cfg_clk), .cfg_command (3'd0), .cfg_taps (45'd0),
+        .cfg_status (cfg_status), .tap_before (), .tap_after (), .tap_default (initial_taps)
     );
 
     integer cyc = 0;
@@ -51,16 +55,14 @@ module tb_rgmii_elab;
         $display("=== tb_rgmii_elab start ===");
         repeat (40) @(posedge rxc);
         rst = 1'b0;
-        repeat (2000) @(posedge rxc);        // ~16 us, MMCM 与 IDELAYCTRL 都有充裕时间
-        $display("ELAB_STATE locked=%b idelay_rdy=%b gmii_clk_toggling=%b rxc_cycles=%0d",
-                 locked, idly_rdy, (gclk === 1'bx) ? 1'b0 : 1'b1, cyc);
-        if (locked !== 1'b1)
-            $display("ELAB_FAIL mmcm_locked not asserted (检查 CLKIN1_PERIOD/分频比)");
-        else if (idly_rdy !== 1'b1)
-            $display("ELAB_FAIL idelay_rdy not asserted (检查 REFCLK_FREQUENCY/参考时钟)");
-        else
-            $display("ELAB_PASS");
+        wait (cfg_status[7:4] == 4'b1101);
+        if (^initial_taps === 1'bx) $fatal(1, "Default tap readback is unknown");
+        $display("ELAB_PASS status=%08h taps=%h cycles=%0d", cfg_status, initial_taps, cyc);
         $finish;
     end
 
+    initial begin
+        #200000;
+        $fatal(1, "RGMII startup timeout status=%08h", cfg_status);
+    end
 endmodule

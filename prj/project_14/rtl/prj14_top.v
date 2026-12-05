@@ -40,18 +40,7 @@
 module prj14_top #(
     parameter [15:0]  LOCAL_PORT = 16'd47001,
     parameter [15:0]  CONFIG_ID  = 16'hA55A,
-    parameter [15:0]  EPOCH      = 16'h0001,
-    // PHASE_RX 与 XDC 的 set_input_delay 必须配对，二者都只能承担**一次** PHY 的 RX 延迟。
-    // 实测（post-route，2026-12-04）：PHASE_RX=90.0 配上 XDC 的 max 2.500 ns 时
-    //   Source: eth_rxd[1] -> u_rgmii/g_rx_lane[1].u_iddr/D (ISERDESE3)
-    //   Requirement 2.000ns (clk125_raw rise@2.000 - eth_rxc rise@0.000)
-    //   Input Delay 2.500ns  =>  Slack -0.647ns，5 个端点失败
-    // 同一份 2.0 ns PHY RX 延迟被相移和输入延迟各算了一次。
-    // 现行配对（2026-12-04 定版）：PHASE_RX=90.0（采样点 2.000 ns）
-    //   + XDC 输入延迟窗 max 1.675 / min 0.675（中心 1.175 = 2.000 − 0.825 实测 IBUF+路由）
-    //   post-route 实测 WNS +0.178 / WHS +0.030（见 docs/VERIFY_prj14_impl_timing_2026-12-04.md §2 第 3 行）。
-    //   **这不是标定值**：RGMII I/O 延迟仍是 PROVISIONAL，需上板扫 IDELAY 反推真实延迟。
-    parameter real    PHASE_RX   = 90.0
+    parameter [15:0]  EPOCH      = 16'h0001
 ) (
     input  wire        init_clk_p, init_clk_n,
     input  wire        sys_rst_n,
@@ -149,15 +138,37 @@ module prj14_top #(
     // =========================================================================
     wire [7:0] gmii_rxd, gmii_txd;
     wire gmii_rx_dv, gmii_rx_er, gmii_tx_en, gmii_tx_er;
-    wire idelay_rdy, rgmii_locked;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] ref_lock_sync = 0;
+    always @(posedge clk_init)
+        ref_lock_sync <= {ref_lock_sync[0], mmcm300_locked};
 
-    rgmii_if #(.PHASE_RX(PHASE_RX), .IDLY_PS(0)) u_rgmii (
-        .clk_ref300(clk_ref300), .rst(rst_init),
+    wire [2:0] rxcal_command;
+    wire [44:0] rxcal_taps;
+    (* KEEP = "TRUE" *) wire [31:0] rxcal_status;
+    (* KEEP = "TRUE" *) wire [44:0] rxcal_before, rxcal_after, rxcal_default;
+    (* MARK_DEBUG = "TRUE" *) wire [4:0] rxcal_rise, rxcal_fall;
+    wire [1:0] rx_mac_errors;
+    (* MARK_DEBUG = "TRUE" *) reg [11:0] rxcal_gmii = 0;
+    always @(posedge clk_mac)
+        rxcal_gmii <= {rx_mac_errors, gmii_rx_er, gmii_rx_dv, gmii_rxd};
+
+    rgmii_if u_rgmii (
+        .clk_ref300(clk_ref300), .ref_locked(ref_lock_sync[1]),
+        .rst(rst_init), .rst_mac(rst_mac),
         .rgmii_rxc(eth_rxc), .rgmii_rxd(eth_rxd), .rgmii_rx_ctl(eth_rx_ctl),
         .rgmii_txc(eth_txc), .rgmii_txd(eth_txd), .rgmii_tx_ctl(eth_tx_ctl),
         .gmii_clk(clk_mac), .gmii_rxd(gmii_rxd), .gmii_rx_dv(gmii_rx_dv),
         .gmii_rx_er(gmii_rx_er), .gmii_txd(gmii_txd), .gmii_tx_en(gmii_tx_en),
-        .gmii_tx_er(gmii_tx_er), .idelay_rdy(idelay_rdy), .mmcm_locked(rgmii_locked)
+        .gmii_tx_er(gmii_tx_er), .rx_rise(rxcal_rise), .rx_fall(rxcal_fall),
+        .cfg_clk(clk_init), .cfg_command(rxcal_command), .cfg_taps(rxcal_taps),
+        .cfg_status(rxcal_status), .tap_before(rxcal_before),
+        .tap_after(rxcal_after), .tap_default(rxcal_default)
+    );
+
+    vio_rxcal u_vio_rxcal (
+        .clk(clk_init), .probe_in0(rxcal_status), .probe_in1(rxcal_before),
+        .probe_in2(rxcal_after), .probe_in3(rxcal_default),
+        .probe_out0(rxcal_taps), .probe_out1(rxcal_command)
     );
 
     // =========================================================================
@@ -271,7 +282,8 @@ module prj14_top #(
         .dbg_drop_in_len(dbg_drop_in_len), .dbg_drop_out_noslot(dbg_drop_out_noslot),
         .dbg_rx_err(dbg_rx_err), .dbg_sess_err(dbg_sess_err),
         .dbg_rebuild(dbg_rebuild), .dbg_out_free(dbg_out_free),
-        .dbg_tx_busy(dbg_tx_busy), .stats_mac(stats_mac), .stats_aur(stats_aur)
+        .dbg_tx_busy(dbg_tx_busy), .stats_mac(stats_mac), .stats_aur(stats_aur),
+        .dbg_rx_mac_errors(rx_mac_errors)
     );
 
     // =========================================================================

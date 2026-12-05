@@ -88,6 +88,7 @@ module prj14_endpoint #(
     output wire [15:0] dbg_rebuild,
     output wire [5:0]  dbg_out_free,
     output wire        dbg_tx_busy,
+    output wire [1:0]  dbg_rx_mac_errors,
     output wire [479:0] stats_mac,
     output wire [511:0] stats_aur
 );
@@ -584,6 +585,7 @@ module prj14_endpoint #(
     end
 
     // Low word first within each bank. Keep software and VIO slicing in lockstep.
+    assign dbg_rx_mac_errors = {mac_bad_frame, mac_bad_fcs};
     assign stats_mac = {{26'd0, in_min_free}, out_ip_bytes, ge_tx_underflow, ge_tx_ok,
                         reject_len, reject_bad, reject_full, in_ip_bytes,
                         admitted, ge_rx_bad, ge_rx_phy, ge_rx_fcs, ge_rx_ok};

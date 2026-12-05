@@ -16,7 +16,8 @@ foreach ($Line in Get-Content -LiteralPath $Manifest) {
     if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ne $Sha) { throw "SHA-256 mismatch: $Name" }
     $Seen[$Name] = $true
 }
-foreach ($Required in @('prj14_r1.bit','prj14_r1.ltx','SOURCE.txt','FILES.tsv')) {
+$Revision = if ($Seen.ContainsKey('prj14_r2.bit')) { 'r2' } else { 'r1' }
+foreach ($Required in @("prj14_$Revision.bit","prj14_$Revision.ltx",'SOURCE.txt','FILES.tsv')) {
     if (-not $Seen.ContainsKey($Required)) { throw "Required entry missing: $Required" }
 }
 $Rows = @(Import-Csv -Delimiter ([char]9) -LiteralPath (Join-Path $Root 'FILES.tsv'))

@@ -101,19 +101,21 @@ set_property -dict {PACKAGE_PIN T23 IOSTANDARD LVCMOS18} [get_ports led_loop]
 
 # =============================================================================
 # RGMII diagnostic timing budget
-# RX input delays are the r0 post-route hypothesis relative to the RXC pins,
-# carried forward solely for a candidate. They describe data changing 0.675
-# to 1.675 ns after an edge with 90-degree capture. A center-aligned RGMII-ID
-# output may present a different lane/edge relationship; establish it in P0.
-# YT8531 datasheet section 8.2 also specifies the no-delay skew of +/-0.500 ns.
-set_input_delay -clock [get_clocks eth_rxc] -max 1.675 [get_ports {eth_rxd[*] eth_rx_ctl}]
-set_input_delay -clock [get_clocks eth_rxc] -min 0.675 [get_ports {eth_rxd[*] eth_rx_ctl}]
-set_input_delay -clock [get_clocks eth_rxc] -clock_fall -max 1.675 -add_delay [get_ports {eth_rxd[*] eth_rx_ctl}]
-set_input_delay -clock [get_clocks eth_rxc] -clock_fall -min 0.675 -add_delay [get_ports {eth_rxd[*] eth_rx_ctl}]
+# Conditional RX input aperture, referenced to the preceding DDR edge.
+# The first routed D-fix-style clock tree gave hold -1.542 ns at min 1.000
+# and setup +1.795 ns at max 1.900. With the 1250 ps initial tap setting,
+# the all-lane zero-margin pin interval on that route was 2.542..3.695 ns.
+# Recheck 2.800..3.400 ns with explicit margin on the new route. This
+# aperture is a requirement on the external RX waveform for the candidate.
+# Board delay, edge pairing and runtime tap settings still need P0 evidence.
+# TX has a separate external delay envelope below.
+set_input_delay -clock [get_clocks eth_rxc] -max 3.400 [get_ports {eth_rxd[*] eth_rx_ctl}]
+set_input_delay -clock [get_clocks eth_rxc] -min 2.800 [get_ports {eth_rxd[*] eth_rx_ctl}]
+set_input_delay -clock [get_clocks eth_rxc] -clock_fall -max 3.400 -add_delay [get_ports {eth_rxd[*] eth_rx_ctl}]
+set_input_delay -clock [get_clocks eth_rxc] -clock_fall -min 2.800 -add_delay [get_ports {eth_rxd[*] eth_rx_ctl}]
 
-# UltraScale maps the constant-data ODDRE1 to OSERDESE3 CLKDIV (Vivado 2023.1).
-# TXC and TXD use the same routed CLKOUT0, with the actual 2/6 ns waveform.
-# Separate phase-shifted trees failed setup and hold across the modeled corners.
+# Both TXC and TX data use the unshifted RXC-derived GMII clock.
+# Vivado 2023.1 maps the TXC ODDRE1 to OSERDESE3 CLKDIV.
 create_generated_clock -name eth_txc_fwd \
     -source [get_pins -hier -filter {NAME =~ *u_oddr_txc/CLKDIV}] \
     -divide_by 1 [get_ports eth_txc]
