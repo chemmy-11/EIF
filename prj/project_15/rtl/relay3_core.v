@@ -100,7 +100,7 @@ module relay3_core #(
     output wire [255:0] sts_a,
     output wire [255:0] sts_b,
     output wire [255:0] sts_c,
-    output wire [319:0] sts_mac,
+    output wire [351:0] sts_mac,
 
     // ---- LED ----
     output wire        led_link,
@@ -110,7 +110,7 @@ module relay3_core #(
     // =========================================================================
     // 跨域：链路丢失标志（2FF）
     // =========================================================================
-    reg [1:0] a_up_b, b_up_a, c_up_mac;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] a_up_b, b_up_a, c_up_mac;
     always @(posedge clk_b or negedge rst_b_n)
         if (!rst_b_n) a_up_b <= 2'b00; else a_up_b <= {a_up_b[0], a_link_up};
     always @(posedge clk_a or negedge rst_a_n)
@@ -556,8 +556,9 @@ module relay3_core #(
     assign sts_b = {b_tick, b_rx_frames, b_rx_bytes, b_tx_frames, b_tx_bytes,
                     b2a_drop_frames, a2b_flush_frames, st_b};
     assign sts_c = {c_tick_c, c_rx_frames, c_rx_bytes, c_tx_frames, c_tx_bytes,
-                    c2m_drop_frames, c2m_flush_frames, st_c};
-    assign sts_mac = {m_tick, m_ge_rx_frames, m_ge_rx_bytes, m_ge_rx_bad,
+                    c2m_drop_frames, 32'd0, st_c};
+    // c2m_flush_frames is driven by the FIFO read side in clk_mac.
+    assign sts_mac = {c2m_flush_frames, m_tick, m_ge_rx_frames, m_ge_rx_bytes, m_ge_rx_bad,
                       m_ge_drop_dst, m_ge_drop_struct, m_ge_drop_space,
                       m_ack_fwd, m_ge_tx_frames, m_ge_tx_bytes};
 

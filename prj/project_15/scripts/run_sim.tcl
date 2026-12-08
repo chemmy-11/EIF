@@ -1,41 +1,49 @@
-# =============================================================================
-# run_sim.tcl — prj15 定向仿真（独立轻量工程，不碰主工程）
-# -----------------------------------------------------------------------------
-# 只把数据面 RTL + vendor MAC + TB 放进一个临时工程跑 xsim，
-# 不引入 Aurora/VIO IP（tb_relay3_core 只例化 relay3_core）。
-# 用法： vivado -mode batch -source scripts/run_sim.tcl
-# 标记： SIM_START / SIM_DONE / TB_RESULT 行见 xsim 输出
-# =============================================================================
-set script_dir [file normalize [file dirname [info script]]]
-set prj_root   [file normalize [file join $script_dir ..]]
-set sim_prj    [file join $prj_root vivado_sim]
-set out_dir    [file join $prj_root out]
-file mkdir $out_dir
+# prj15 data-path regression, using the Vivado 2023.1 XSim command-line tools.
+# launch_simulation's child-process bridge can fail on the lab Windows host.
+set root [file normalize [file join [file dirname [info script]] ..]]
+set bin [file normalize [file join $::env(XILINX_VIVADO) bin]]
+set out [file join $root out]
+set work [file join $out sim_exec_[clock seconds]_[pid]]
+file mkdir $work
+cd $work
 
-puts "SIM_START [clock format [clock seconds] -format %Y-%m-%dT%H:%M:%S]"
-create_project sim_relay3 $sim_prj -part xcku060-ffva1156-2-i -force
-
-set rtl_dir [file join $prj_root rtl]
+set rtl [file join $root rtl]
+set vendor [file join $root vendor verilog-ethernet rtl]
 set files [list \
-    [file join $rtl_dir relay3_core.v] \
-    [file join $rtl_dir relay3_mac.v] \
-    [file join $rtl_dir relay3_beat_fifo.v] \
-    [file join $rtl_dir relay3_rx_buf.v] \
-    [file join $rtl_dir relay3_rewrap.v] \
-    [file join $rtl_dir axis_word_unpack_f.v] \
-    [file join $rtl_dir axis_word_pack.v] \
-    [file join $rtl_dir async_fifo.v] \
-    [file join $rtl_dir p2 ipv4_packet_extract.v] \
-    [file join $prj_root vendor verilog-ethernet rtl axis_gmii_rx.v] \
-    [file join $prj_root vendor verilog-ethernet rtl axis_gmii_tx.v] \
-    [file join $prj_root vendor verilog-ethernet rtl lfsr.v] \
-    [file join $prj_root sim tb_relay3_core.sv] ]
-add_files -norecurse -fileset sources_1 $files
-set_property file_type SystemVerilog [get_files [file join $prj_root sim tb_relay3_core.sv]]
-set_property top tb_relay3_core [get_filesets sources_1]
-set_property top tb_relay3_core [get_filesets sim_1]
-set_property top_lib xil_defaultlib [get_filesets sim_1]
+    [file join $rtl relay3_core.v] \
+    [file join $rtl relay3_mac.v] \
+    [file join $rtl relay3_beat_fifo.v] \
+    [file join $rtl relay3_rx_buf.v] \
+    [file join $rtl relay3_rewrap.v] \
+    [file join $rtl axis_word_unpack_f.v] \
+    [file join $rtl axis_word_pack.v] \
+    [file join $rtl p2 ipv4_packet_extract.v] \
+    [file join $vendor axis_gmii_rx.v] \
+    [file join $vendor axis_gmii_tx.v] \
+    [file join $vendor lfsr.v] \
+    [file join $root sim tb_relay3_core.sv] \
+    [file join $::env(XILINX_VIVADO) data verilog src glbl.v]]
 
-launch_simulation
-run all
-puts "SIM_DONE"
+if {$::tcl_platform(platform) eq "windows"} { set suffix .bat } else { set suffix "" }
+proc run_sim_step {command} {
+    puts "SIM_CMD $command"
+    set failed [catch {exec {*}$command 2>@1} output]
+    puts $output
+    if {$failed} { error "XSim stage failed: [lindex $command 0]" }
+}
+file copy [file join $::env(XILINX_VIVADO) data xsim xsim.ini] $work
+
+run_sim_step [list [file join $bin xvlog$suffix] --sv -L xpm -log xvlog.log {*}$files]
+run_sim_step [list [file join $bin xelab$suffix] work.tb_relay3_core work.glbl \
+    -L xpm -L unisims_ver -L secureip -s tb_relay3 -log xelab.log]
+run_sim_step [list [file join $bin xsim$suffix] tb_relay3 -R -log simulate.log]
+
+set log [open [file join $work simulate.log] r]
+set transcript [read $log]
+close $log
+if {![regexp {SUMMARY pass=19 fail=0} $transcript] ||
+    ![regexp {TB_RESULT: PASS} $transcript] ||
+    [regexp {TB_RESULT: FAIL|^FAIL } $transcript]} {
+    error "prj15 simulation did not pass all 19 assertions"
+}
+puts "SIM_DONE $work"

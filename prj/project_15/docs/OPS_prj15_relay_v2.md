@@ -3,19 +3,18 @@
 > 对应 EIF issue #24 交付物 / issue #25 上板工单。**本文件面向现场操作**，
 > 只写"怎么用"，判据与结论在工单里回填。
 
-## 0. 套件内容
+## 套件内容
 
 ```
-prj15_relay_v2_kit_20261207/
+prj15_as0_board_b_kit_20261208/
 ├── bit/relay3_top.bit              # 位流（同次构建，**这是唯一要烧的文件**）
 ├── bit/relay3_top.ltx              # 与位流成对的 VIO 探针文件
 ├── docs/OPS_prj15_relay_v2.md      # 本文件（现场操作）
 ├── docs/VERIFY_prj15_vio.md        # VIO probe 位图与对账口径（probe 下标以它为准）
-├── docs/PORTS_prj15_2026-12-07.md  # 端口/版本/跨域清单
-├── docs/BUILD_prj15_2026-12-07.md  # 构建记录（时序/资源/DRC/CDC/仿真）
-├── docs/REPORT_issue24_20261207.md # issue #24 回报正文草稿
+├── docs/PORTS_prj15_2026-12-07.md  # 端口、版本和跨域清单
+├── docs/RELEASE.md              # 固定源码、正式出件哈希和离线放行结果
 ├── reports/                        # post-route 原始报告（时序/DRC/CDC/check_timing/资源/时钟）
-├── logs/                           # 建工程/综合/实现/仿真原始日志
+├── logs/                           # 建工程/综合/实现/仿真日志
 ├── scripts/verify_kit.ps1          # SHA-256 + 成对性校验
 └── SHA256SUMS.txt                  # 逐文件 SHA-256
 ```
@@ -23,13 +22,12 @@ prj15_relay_v2_kit_20261207/
 **本设计不需要 ELF / Vitis / MicroBlaze**。烧位流即工作。
 
 **回退入口（D-fix 冻结配对）**：A `a4d558b9` / B `135eb061` 及其同次 LTX、共用
-`BA3C0220` ELF —— 按 issue #24 冻结，取件入口与哈希以 EIF 历史 Release / 工单为准，
-**本套件不重复打包**。回退步骤：停流 → 按 prj13 D-fix 的原启动流程烧回配对 → 重新
-建链 → 用同一业务向量复跑，确认回到基线后再继续。
+`BA3C0220` ELF。PC1/PC2 使用各自已归档的原件，按 [历史收窗登记](https://github.com/chemmy-11/EIF/issues/13#issuecomment-7038313880) 核对配对和哈希。实际使用的源端工件按 [S0 签收单](https://github.com/chemmy-11/GSnFPipe-FPGA-PP/issues/47) 确认。
+回退时先停流，按 D-fix 原流程烧回配对并下载 ELF，切到 DMA，重新建链后用同一业务向量复跑。
 
 ## 1. 取件与校验
 
-1. 从 EIF 固定 tag 的 Release 下载 zip；解压到**纯 ASCII 路径**（Vivado / 脚本都怕中文路径）。
+1. 从 EIF 固定 tag 的 Release 下载 ZIP 和 `.zip.sha256`，用 `Get-FileHash -Algorithm SHA256 <ZIP>` 对照侧车后解压到纯 ASCII 路径。
 2. 校验：
 
 ```powershell
@@ -54,30 +52,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify_kit.ps1
 
 ## 3. PC2 侧网络配置
 
-| 项 | 值 |
-|---|---|
-| PC2 网卡 IP | `10.10.0.2/24` |
-| 静态邻居 | `10.10.0.1` → `02-00-00-00-0B-01`（**永久/静态**，避免 ARP 超时） |
-| 业务目标 IP | `10.10.0.1`（PC1） |
-| MTU | 1500 |
-
-```powershell
-# 示例（管理员）
-New-NetIPAddress -InterfaceAlias '以太网' -IPAddress 10.10.0.2 -PrefixLength 24
-New-NetNeighbor  -InterfaceAlias '以太网' -IPAddress 10.10.0.1 -LinkLayerAddress 02-00-00-00-0B-01 -State Permanent
-```
-
-> 中继板本身**不响应 ARP**（本版最小诊断，无本地协议栈）。PC2 必须用静态邻居，
-> 否则发往 10.10.0.1 的帧会因 ARP 失败而根本不出网卡。
+网卡、地址、静态邻居、业务 UDP 端口和 MTU 以 [S0 签收单](https://github.com/chemmy-11/GSnFPipe-FPGA-PP/issues/47) 的配置为准。开工时把配置与固定源码中继顶层的 `PEER_IP`、`BOARD_MAC`、`PC_MAC` 对账。PC2 的业务应答通过静态邻居发出，中继 FPGA 仅处理符合条件的 IPv4 帧。
 
 ## 4. 烧录
 
-```powershell
-# Vivado 2023.1 Hardware Manager（或 hw_server 批处理）
+```tcl
+# Vivado 2023.1 Hardware Manager Tcl Console
 open_hw_manager
 connect_hw_server -url localhost:3121
-open_hw_target
-current_hw_device [lindex [get_hw_devices] 0]
+get_hw_targets
+# 以 S0 实物和 JTAG 清单找到目标。先选目标，再打开并枚举器件。
+open_hw_target <已核对的JTAG目标>
+get_hw_devices
+current_hw_device <已核对的器件对象>
+set_property PROBES.FILE {<套件路径>/bit/relay3_top.ltx} [current_hw_device]
 set_property PROGRAM.FILE {<套件路径>\bit\relay3_top.bit} [current_hw_device]
 program_hw_devices [current_hw_device]
 # 成功标志：End of startup status: HIGH
@@ -103,7 +91,7 @@ program_hw_devices [current_hw_device]
 |---|---|
 | 三个口都插好后 `led_link` 亮 | 三核 channel_up 均 1（VIO status bit0=1） |
 | L2 只有 B↔C 光纤、没有对端设备时也能 channel_up | L2 是**本板自环**（PB↔PC），链路两端都在本板 |
-| 开始时 `vio_a.probe_in1`（b2a_flush）可能 +1 | 上电时 FIFO 里的残留被 drain，属正常 |
+| 试次起止计数 | 三核和 GE1 就绪后先记一份基线；试次中清空计数增加时，保留链路状态及队列证据 |
 
 ## 7. 明确不支持（别按老经验操作）
 
@@ -117,6 +105,6 @@ program_hw_devices [current_hw_device]
 | 症状 | 首查 |
 |---|---|
 | `led_link` 不亮 | 三个 channel_up 分别读 VIO status；确认 SFPB↔SFPC 外部光纤收发交叉正确 |
-| 有链路但 PC2 收不到 | `vio_mac.in8`（ge_rx_frames）是否有增量；`vio_c.in6`（c_rx_frames）是否有增量；`vio_mac.in5`（ge_drop_dst）是否在涨（说明 PC2 发的不是 10.10.0.1） |
-| PC2 收得到但 PC1 收不到 | `vio_mac.in2`（ack_fwd）是否与 PC2 实发一致；`vio_c.in4`（c_tx_frames）是否同步；`vio_a.in4`（a_tx_frames）是否跟进 |
+| 有链路但 PC2 收不到 | 先核 `vio_a.in6`、`vio_b.in4`、`vio_c.in6`、`vio_mac.in1`，找出沿正向链路第一个计数不一致的位置 |
+| PC2 收得到但 PC1 收不到 | 核对 PC2 抓包、`vio_mac.in8`、`vio_mac.in6`、`vio_mac.in2`，再沿 `vio_c.in4` → `vio_b.in6` → `vio_a.in4` 对账 |
 | 计数不涨但有流量 | 先确认读的是同一个 VIO 实例、同一个 probe 下标；**下标映射以 `docs/VERIFY_prj15_vio.md` §2 为准**（probe_in0 是拼接向量最右项，不是表头那项） |

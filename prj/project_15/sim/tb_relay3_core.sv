@@ -77,7 +77,7 @@ module tb_relay3_core;
     reg a_pll_lock = 1'b1, b_pll_lock = 1'b1, c_pll_lock = 1'b1;
 
     wire [255:0] sts_a, sts_b, sts_c;
-    wire [319:0] sts_mac;
+    wire [351:0] sts_mac;
     wire led_link, led_act;
 
     relay3_core #(

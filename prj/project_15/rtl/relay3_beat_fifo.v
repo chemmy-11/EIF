@@ -1,7 +1,7 @@
 //=============================================================================
 // relay3_beat_fifo.v — 帧保留式 64-bit beat 跨域 FIFO（prj15 v2.0 中继）
 //-----------------------------------------------------------------------------
-// 包装 prj13 D-fix 的 rtl/async_fifo.v（格雷指针 FWFT），在它上面加三件事：
+// 以 UltraScale XPM FIFO 的 FWFT 读接口为基础，提供帧边界和容量保护：
 //   1) 73 bit 负载 = {tlast, tkeep[7:0], tdata[63:0]}，帧边界随数据走；
 //   2) **整帧预留**：帧首检查剩余空间 >= MAX_BEATS，不够就整帧丢弃（drain 到
 //      tlast）并计数。这样 FIFO 永远不会在帧中间溢出，下游不会收到半帧。
@@ -48,11 +48,19 @@ module relay3_beat_fifo #(
 
     wire [72:0] wr_data = {s_tlast, s_tkeep, s_tdata};
     wire [72:0] rd_data;
-    wire        wr_full;
-    wire        rd_empty;
+    wire        prog_full;
+    wire        wr_busy;
+    wire        rd_busy;
+    wire        fifo_empty;
+    wire        rd_empty = fifo_empty | rd_busy | ~rd_rst_n;
     wire [AW:0] wr_level;
     wire [AW:0] rd_level;
     reg         wr_en;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] fifo_reset_sync = 2'b11;
+    wire fifo_reset = fifo_reset_sync[1];
+    wire write_ready = wr_rst_n && !fifo_reset && !wr_busy;
+    always @(posedge wr_clk)
+        fifo_reset_sync <= {fifo_reset_sync[0], ~wr_rst_n};
 
     assign wr_level_o = wr_level;
     assign rd_level_o = rd_level;
@@ -67,7 +75,7 @@ module relay3_beat_fifo #(
     reg        in_frame;
     reg        drop_f;
     wire       frame_start = s_tvalid & ~in_frame;
-    wire       free_ok     = (wr_level <= (DEPTH - MAX_BEATS));
+    wire       free_ok     = !prog_full && write_ready;
 
     always @* begin
         if (frame_start) wr_en = s_tvalid & free_ok;
@@ -96,7 +104,7 @@ module relay3_beat_fifo #(
                     if (drop_f) o_drop_beats <= o_drop_beats + 32'd1;
                     if (s_tlast) drop_f <= 1'b0;
                 end
-                if (wr_en & s_tlast) o_wr_frames <= o_wr_frames + 32'd1;
+                if (wr_en && write_ready && s_tlast) o_wr_frames <= o_wr_frames + 32'd1;
             end
         end
     end
@@ -129,21 +137,46 @@ module relay3_beat_fifo #(
     end
 
     // ---------------------------------------------------------------------
-    // 底层异步 FIFO
+    // BRAM read port and pointer synchronization are implemented by XPM.
+    // A few spare beats cover the registered programmable-full indication.
+    // Both domains reset from the same board reset. XPM holds the read port
+    // unavailable until its clock-domain reset handshake completes.
     // ---------------------------------------------------------------------
-    async_fifo #(.DW(73), .AW(AW)) u_fifo (
-        .wr_clk   (wr_clk),
-        .wr_rst_n (wr_rst_n),
-        .wr_data  (wr_data),
-        .wr_en    (wr_en),
-        .wr_full  (wr_full),
-        .wr_level (wr_level),
-        .rd_clk   (rd_clk),
-        .rd_rst_n (rd_rst_n),
-        .rd_data  (rd_data),
-        .rd_en    (rd_en_r),
-        .rd_empty (rd_empty),
-        .rd_level (rd_level)
+    xpm_fifo_async #(
+        .FIFO_MEMORY_TYPE("block"),
+        .ECC_MODE("no_ecc"),
+        .FIFO_WRITE_DEPTH(DEPTH),
+        .WRITE_DATA_WIDTH(73),
+        .READ_DATA_WIDTH(73),
+        .READ_MODE("fwft"),
+        .FIFO_READ_LATENCY(0),
+        .RELATED_CLOCKS(0),
+        .CDC_SYNC_STAGES(2),
+        .WR_DATA_COUNT_WIDTH(AW + 1),
+        .RD_DATA_COUNT_WIDTH(AW + 1),
+        .PROG_FULL_THRESH(DEPTH - MAX_BEATS - 8),
+        .USE_ADV_FEATURES("0406")
+    ) u_fifo (
+        .rst(fifo_reset),
+        .wr_clk(wr_clk),
+        .wr_en(wr_en && write_ready),
+        .din(wr_data),
+        .full(),
+        .prog_full(prog_full),
+        .wr_data_count(wr_level),
+        .wr_rst_busy(wr_busy),
+        .overflow(), .almost_full(), .wr_ack(),
+        .rd_clk(rd_clk),
+        .rd_en(rd_en_r),
+        .dout(rd_data),
+        .empty(fifo_empty),
+        .rd_data_count(rd_level),
+        .rd_rst_busy(rd_busy),
+        .prog_empty(), .underflow(), .almost_empty(), .data_valid(),
+        .sleep(1'b0),
+        .injectsbiterr(1'b0),
+        .injectdbiterr(1'b0),
+        .sbiterr(), .dbiterr()
     );
 
 endmodule

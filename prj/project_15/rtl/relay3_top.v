@@ -93,7 +93,7 @@ module relay3_top #(
     // =========================================================================
     // 复位 / PMA_INIT（prj13 D-fix 同款）
     // =========================================================================
-    reg [2:0] rst_sync;
+    (* ASYNC_REG = "TRUE" *) reg [2:0] rst_sync;
     always @(posedge clk_init or negedge sys_rst_n) begin
         if (!sys_rst_n) rst_sync <= 3'b000;
         else            rst_sync <= {rst_sync[1:0], 1'b1};
@@ -277,7 +277,7 @@ module relay3_top #(
     // 失步（PITFALLS #12 同族）。数据面的链路抖动由 relay3_beat_fifo 的 flush
     // drain 处理，不用复位。
     // =========================================================================
-    reg [1:0] rst_a_sync, rst_b_sync, rst_c_sync, rst_mac_sync;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] rst_a_sync, rst_b_sync, rst_c_sync, rst_mac_sync;
     always @(posedge clk_a or negedge sys_rst_n)
         if (!sys_rst_n) rst_a_sync <= 2'b00; else rst_a_sync <= {rst_a_sync[0], 1'b1};
     always @(posedge clk_b or negedge sys_rst_n)
@@ -296,7 +296,7 @@ module relay3_top #(
     // 数据面
     // =========================================================================
     wire [255:0] sts_a, sts_b, sts_c;
-    wire [319:0] sts_mac;
+    wire [351:0] sts_mac;
 
     relay3_core #(
         .BOARD_MAC (BOARD_MAC),
@@ -364,7 +364,8 @@ module relay3_top #(
         .probe_in2 (sts_mac[2*32 +: 32]), .probe_in3 (sts_mac[3*32 +: 32]),
         .probe_in4 (sts_mac[4*32 +: 32]), .probe_in5 (sts_mac[5*32 +: 32]),
         .probe_in6 (sts_mac[6*32 +: 32]), .probe_in7 (sts_mac[7*32 +: 32]),
-        .probe_in8 (sts_mac[8*32 +: 32]), .probe_in9 (sts_mac[9*32 +: 32])
+        .probe_in8 (sts_mac[8*32 +: 32]), .probe_in9 (sts_mac[9*32 +: 32]),
+        .probe_in10 (sts_mac[10*32 +: 32])
     );
 
     // =========================================================================

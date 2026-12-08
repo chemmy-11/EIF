@@ -77,22 +77,43 @@ set_property -dict {PACKAGE_PIN M25 IOSTANDARD LVCMOS33} [get_ports sfpc_rs1]
 set_property -dict {PACKAGE_PIN T22 IOSTANDARD LVCMOS18} [get_ports led_loop]
 set_property -dict {PACKAGE_PIN T23 IOSTANDARD LVCMOS18} [get_ports led_link]
 
-# =============================================================================
-# 时钟域 / 例外约束
-# -----------------------------------------------------------------------------
-# 本设计三个互不相关的时钟源：
-#   eth_rxc   = PHY 晶振 125M（8 ns）→ clk_mac，另派生 rgmii_rx_fix2 内的 200M
-#   gt_refclk = MGTREFCLK1_226 156.25M（6.4 ns）→ 三个 Aurora 核各自 MMCM 派生
-#               user_clk（clk_a / clk_b / clk_c）
-#   init_clk  = 板载 100M 差分（10 ns）
-# 所有跨域路径都已同步：异步 FIFO 格雷指针（relay3_beat_fifo → async_fifo）、
-# 2FF 链路状态同步、复位同步链。故三组互不相关必须显式声明，否则 Vivado 会按
-# 假同步分析跨域路径（prj8/prj9 实测 WNS 被罚 -2.6 ns，PITFALLS #7）。
-# =============================================================================
+# GE1 source-synchronous DDR timing. The numerical windows are conditional
+# budgets from the same-port prj14 r2 board analysis, not a PHY measurement
+# on this relay. A-S0 must validate the actual board and PHY setup.
+# Center the GE1 global-clock tree at the GE1 input clock region (AC31).
+# This reduces capture insertion delay while preserving the PHY budget.
+set_property USER_CLOCK_ROOT X2Y4 [get_nets -of_objects [get_pins -hier -filter {NAME =~ *u_rgmii_rx/BUFG_inst/O}]]
+set_input_delay -clock [get_clocks eth_rxc] -min 2.800 [get_ports {eth_rxd[*] eth_rx_ctl}]
+set_input_delay -clock [get_clocks eth_rxc] -max 3.400 [get_ports {eth_rxd[*] eth_rx_ctl}]
+set_input_delay -clock [get_clocks eth_rxc] -clock_fall -min 2.800 -add_delay [get_ports {eth_rxd[*] eth_rx_ctl}]
+set_input_delay -clock [get_clocks eth_rxc] -clock_fall -max 3.400 -add_delay [get_ports {eth_rxd[*] eth_rx_ctl}]
+
+# Vivado 2023.1 places the TXC ODDRE1 at an OSERDESE3 CLKDIV.
+create_generated_clock -name eth_txc_fwd \
+    -source [get_pins -hier -filter {NAME =~ *u_oddr_txc/CLKDIV}] \
+    -divide_by 1 [get_ports eth_txc]
+set_output_delay -clock [get_clocks eth_txc_fwd] -min 0.750 [get_ports {eth_txd[*] eth_tx_ctl}]
+set_output_delay -clock [get_clocks eth_txc_fwd] -max 3.100 [get_ports {eth_txd[*] eth_tx_ctl}]
+set_output_delay -clock [get_clocks eth_txc_fwd] -clock_fall -min 0.750 -add_delay [get_ports {eth_txd[*] eth_tx_ctl}]
+set_output_delay -clock [get_clocks eth_txc_fwd] -clock_fall -max 3.100 -add_delay [get_ports {eth_txd[*] eth_tx_ctl}]
+
+# Preserve the scoped XPM constraints on application-clock crossings.
+# Only the init clock and the GT auxiliary clocks (no application user
+# clocks) retain the unrelated-clock treatment from the IP setup.
+set_clock_groups -asynchronous \
+    -group [get_clocks -include_generated_clocks init_clk] \
+    -group [get_clocks -include_generated_clocks eth_rxc]
+set_clock_groups -asynchronous \
+    -group [get_clocks -include_generated_clocks init_clk] \
+    -group [get_clocks -include_generated_clocks gt_refclk]
 set_clock_groups -asynchronous \
     -group [get_clocks -include_generated_clocks eth_rxc] \
-    -group [get_clocks -include_generated_clocks gt_refclk] \
-    -group [get_clocks -include_generated_clocks init_clk]
+    -group [filter [get_clocks -include_generated_clocks gt_refclk] {NAME != clk_a && NAME != clk_b && NAME != clk_c}]
+
+# The only direct application-domain controls are single-bit link levels.
+set_false_path -to [get_pins -hier -regexp {.*u_core/(a_up_b|b_up_a|c_up_mac)_reg\[0\]/D}]
+set_false_path -from [get_ports key]
+set_false_path -to [get_ports {led_link led_loop}]
 
 # --- Aurora IP 内部 CDC 与 bufg_gt_clr 的例外（与官方 exdes 逐字一致）---
 set_false_path -quiet -to [get_pins -quiet -hier *aurora_64b66b_*_cdc_to*/D]

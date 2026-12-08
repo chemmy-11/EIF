@@ -36,7 +36,10 @@ module rgmii_tx(
 //**                    main code
 //*****************************************************
 
-assign rgmii_txc = gmii_tx_clk;
+// Forward the same clock through the output DDR path as TX data.
+ODDRE1 #(.SIM_DEVICE("ULTRASCALE")) u_oddr_txc (
+    .Q(rgmii_txc), .C(gmii_tx_clk), .D1(1'b1), .D2(1'b0), .SR(1'b0)
+);
 
 //Êä³öË«ÑØ²ÉÑù¼Ä´æÆ÷ (rgmii_tx_ctl)
 ODDRE1 #(

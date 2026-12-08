@@ -18,7 +18,7 @@
 | `vio_a` | clk_a | SFPA（X1Y11）Aurora user_clk | 8 × 32 bit |
 | `vio_b` | clk_b | SFPB（X1Y9）Aurora user_clk | 8 × 32 bit |
 | `vio_c` | clk_c | SFPC（X1Y10）Aurora user_clk | 8 × 32 bit |
-| `vio_mac` | clk_mac | GE1 RGMII 恢复时钟 125 MHz | 10 × 32 bit |
+| `vio_mac` | clk_mac | GE1 RGMII 恢复时钟 125 MHz | 11 × 32 bit |
 
 > 每个 VIO 只采样本域信号，**不把计数器跨域搬动**（避免为观测引入新的 CDC 路径）。
 
@@ -55,7 +55,7 @@
 | probe | 信号 | 含义 |
 |---|---|---|
 | `probe_in0` | `st_c` | 状态字（同上） |
-| `probe_in1` | `c2m_flush_frames` | C→GE1 通路残留 drain |
+| `probe_in1` | 保留为 0 | C→GE1 残留清空计数由 GE1 域的 `vio_mac.probe_in10` 读取 |
 | `probe_in2` | `c2m_drop_frames` | C→GE1 通路整帧丢弃 |
 | `probe_in3` | `c_tx_bytes` | SFPC TX beat×8 |
 | `probe_in4` | `c_tx_frames` | **SFPC TX 帧数**（L2 反向发出 = 反向 ACK 上线） |
@@ -63,7 +63,7 @@
 | `probe_in6` | `c_rx_frames` | **SFPC RX 帧数**（L2 回来、即将进 GE1） |
 | `probe_in7` | `c_tick_c` | clk_c 时基 |
 
-### vio_mac（sts_mac，10 个 probe）
+### vio_mac（sts_mac，11 个 probe）
 
 | probe | 信号 | 含义 |
 |---|---|---|
@@ -77,6 +77,7 @@
 | `probe_in7` | `ge_rx_bytes` | GE1 RX 字节 |
 | `probe_in8` | `ge_rx_frames` | **GE1 RX 总帧数**（含坏帧、含非业务背景） |
 | `probe_in9` | `m_tick` | clk_mac 时基 |
+| `probe_in10` | `c2m_flush_frames` | C→GE1 读侧清空帧计数 |
 
 ## 3. 对账口径（每次试次读前后差值）
 
@@ -97,7 +98,7 @@
 - **溢出/丢弃一律整帧**：`relay3_beat_fifo` 在帧首做整帧预留（深度 1024 beat，
   预留 320/400 beat），不会发半帧；看到 `*_drop_frames` 非 0 表示该段过载，先降档再复测。
 - **占用峰值未单独上报**：本版只上报丢弃/溢出计数（issue #24 的"峰值或溢出"取后者）。
-  要看实时占用需在下一版加 probe（FIFO 的 `o_peak_level` 已引出，但 VIO 已无空余 probe）。
+  要看实时占用需在下一版加 probe（FIFO 的 `o_peak_level` 已引出，本版 VIO 没有接出这一读数）。
 
 ## 4. 板上启用方式
 

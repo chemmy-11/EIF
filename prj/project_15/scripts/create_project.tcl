@@ -49,6 +49,7 @@ foreach {rel want} [array get vendor_size] {
 
 # ---- 2) 建工程 ----
 create_project $prj_name $prj_dir -part $part_name -force
+set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY XPM_FIFO} [current_project]
 
 # ---- 3) 设计源：rtl/ 下所有 .v（含子目录）----
 set rtl_files [concat \
@@ -86,7 +87,7 @@ update_compile_order -fileset sources_1
 
 # ---- 6) VIO：每时钟域一个（probe 宽度与 relay3_top.v 逐条一致）----
 # vio_a/vio_b/vio_c : 8 × 32 bit（sts_a/b/c）
-# vio_mac           : 9 × 32 bit（sts_mac）
+# vio_mac           : 11 × 32 bit（sts_mac）
 proc make_vio {name nprobe} {
     set ip [get_ips -quiet $name]
     if {[llength $ip] == 0} {
@@ -105,7 +106,7 @@ proc make_vio {name nprobe} {
 make_vio vio_a   8
 make_vio vio_b   8
 make_vio vio_c   8
-make_vio vio_mac 10
+make_vio vio_mac 11
 update_compile_order -fileset sources_1
 puts "VIO_GEN_OK"
 
