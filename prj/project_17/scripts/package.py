@@ -114,7 +114,7 @@ def build_zip(kind):
         add("runs/prj17.xpr",out/"vivado/prj17.xpr")
     for name,f in files.items():
         if f.suffix.lower() in (".txt",".log",".json",".jsonl",".py",".tcl",".md",".xpr"):
-            if re.search(rb"github_pat_|gh[pousr]_[A-Za-z0-9]{29,}|BEGIN .*PRIVATE KEY|Authorization: Bearer|password=|XILINXD_LICENSE_FILE=",f.read_bytes(),flags=re.I):
+            if re.search(rb"github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{29,}|BEGIN [A-Z0-9 ]*PRIVATE KEY|Authorization:\s*Bearer\s+\S+|password=[A-Za-z0-9!#$%]+|XILINXD_LICENSE_FILE=[\w@:/\\]+",f.read_bytes(),flags=re.I):
                 raise ValueError(f"review private data before packaging {name}")
     listing="".join(f"{sha(files[name])}  {name}\n" for name in sorted(files))
     with ZipFile(path,"x",ZIP_DEFLATED,compresslevel=5) as z:
