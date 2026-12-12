@@ -42,10 +42,11 @@ module ddr_frame_queue (
     input wire rlast, rvalid,
     output wire rready
 );
-    localparam [2:0] W_IDLE=0, W_AW=1, W_FETCH=2, W_STORE=3, W_SEND=4, W_RESP=5,
-                     W_CHECK=6, W_PIPE=7;
-    localparam [2:0] R_IDLE=0, R_AR=1, R_DATA=2, R_FULL=3, R_RETURN=4;
-    reg [2:0] ws, rs;
+    localparam [3:0] W_IDLE=0, W_AW=1, W_FETCH=2, W_STORE=3, W_SEND=4, W_RESP=5,
+                     W_CHECK=6, W_PIPE=7, W_CAPTURE=8, W_AUTH=9, W_DROP=10;
+    localparam [2:0] R_IDLE=0, R_AR=1, R_DATA=2, R_FULL=3, R_RETURN=4, R_LOOKUP=5, R_PUBLISH=6;
+    reg [3:0] ws;
+    reg [2:0] rs;
     reg [6:0] head, tail;
     (* ram_style="distributed" *) reg [66:0] descriptors [0:127];
     (* ram_style="block" *) reg [511:0] stage [0:31];
@@ -59,21 +60,23 @@ module ddr_frame_queue (
     reg seen_meta, read_error;
     reg [31:0] data_bytes;
     reg [7:0] data_frames;
-    wire [10:0] length = ingress_meta[10:0];
+    reg [2:0] pipe_count;
+    reg [59:0] held_meta;
+    reg approved, pad_word;
+    wire [10:0] length = held_meta[10:0];
     wire [10:0] length_minus_one = length - 1'b1;
-    wire is_meta = ingress_meta[11];
-    wire [6:0] fragment = ingress_meta[18:12];
-    wire matching_transfer = ingress_meta[59:28] == transfer_id &&
-                   ingress_meta[27:20] == expected_frames;
+    wire is_meta = held_meta[11];
+    wire [6:0] fragment = held_meta[18:12];
+    wire matching_transfer = held_meta[59:28] == transfer_id &&
+                   held_meta[27:20] == expected_frames;
     wire authorized = armed && matching_transfer && (is_meta ? !seen_meta :
                              !seen[fragment] && next_bytes <= {1'b0,expected_bytes});
-    wire take_ingress = ws == W_CHECK;
-    wire accept_frame = take_ingress && !flush && authorized && occupancy < 128;
-    wire reject_frame = take_ingress && !accept_frame;
+    wire reject_frame = ws == W_DROP;
     wire commit = bready && bvalid && bresp == 0;
     wire retire = rs == R_FULL && stage_done;
     // Slot is the ring index. The generation increments once per accepted ARM.
-    wire [66:0] descriptor = descriptors[head];
+    reg [66:0] descriptor;
+    always @(posedge clk) descriptor <= descriptors[head];
     wire [11:0] front = descriptor[11:0];
     wire owned = descriptor[66:19] == {epoch,transfer_id};
     wire [10:0] front_last_byte = front[10:0] - 1'b1;
@@ -92,6 +95,17 @@ module ddr_frame_queue (
     assign arvalid = rs == R_AR;
     assign rready = rs == R_DATA;
 
+    // Decouple the MIG read bus from the dual-clock staging RAM. R_PUBLISH
+    // is the last write cycle, before the synchronized reader sees stage_full.
+    reg [511:0] stage_input;
+    reg [4:0] stage_addr;
+    reg stage_we=0;
+    always @(posedge clk) begin
+        stage_input <= rdata;
+        stage_addr <= read_beat;
+        stage_we <= rvalid && rready;
+        if (stage_we) stage[stage_addr] <= stage_input;
+    end
     always @(posedge tx_clk)
         if (stage_read) stage_data <= stage[stage_index];
     always @(posedge clk)
@@ -127,25 +141,40 @@ module ddr_frame_queue (
             if (reject_frame) rejected <= rejected + 1'b1;
             case (ws)
                 W_IDLE: if (calibrated && ingress_valid && !flush && !fault) begin
+                    held_meta <= ingress_meta;
+                    ws <= W_CAPTURE;
+                end
+                W_CAPTURE: begin
                     next_bytes <= {1'b0,data_bytes} + {22'd0,length};
                     ws <= W_CHECK;
                 end
-                W_CHECK: if (accept_frame) begin
+                W_CHECK: begin
+                    approved <= authorized && occupancy < 128;
+                    ws <= W_AUTH;
+                end
+                W_AUTH: if (approved && !flush) begin
                     awaddr <= {14'd0,tail,11'd0};
                     write_last <= length_minus_one[10:6];
-                    write_meta <= ingress_meta[11:0];
+                    write_meta <= held_meta[11:0];
                     write_beat <= 0;
                     lane <= 0;
                     ws <= W_AW;
-                end else ws <= W_IDLE;
+                end else ws <= W_DROP;
+                W_DROP: ws <= W_IDLE;
                 W_AW: if (awready) ws <= W_FETCH;
-                W_FETCH: ws <= W_PIPE;
-                W_PIPE: ws <= W_STORE;
+                W_FETCH: begin
+                    pipe_count <= 0;
+                    pad_word <= {write_beat,lane} > length_minus_one[10:3];
+                    ws <= W_PIPE;
+                end
+                W_PIPE: begin
+                    pipe_count <= pipe_count + 1'b1;
+                    if (pipe_count == 4) ws <= W_STORE;
+                end
                 W_STORE: begin
                     // Padding inside a slot is invisible on the wire and written
                     // as zero when the 64-byte beat extends past the frame.
-                    product[lane*64 +: 64] <=
-                        ({write_beat,lane} <= length_minus_one[10:3]) ? prefetched_word : 64'd0;
+                    product <= {(pad_word ? 64'd0 : prefetched_word),product[511:64]};
                     lane <= lane + 1'b1;
                     ws <= (&lane) ? W_SEND : W_FETCH;
                 end
@@ -176,6 +205,9 @@ module ddr_frame_queue (
             case (rs)
                 R_IDLE: if (calibrated && read_enable && !flush && !fault &&
                             !stage_done && occupancy != 0) begin
+                    rs <= R_LOOKUP;
+                end
+                R_LOOKUP: begin
                     araddr <= {14'd0,head,11'd0};
                     stage_meta <= front;
                     read_last <= front_last_byte[10:6];
@@ -186,7 +218,6 @@ module ddr_frame_queue (
                 end
                 R_AR: if (arready) rs <= R_DATA;
                 R_DATA: if (rvalid) begin
-                    stage[read_beat] <= rdata;
                     read_beat <= read_beat + 1'b1;
                     if (rresp != 0 || (rlast != (read_beat == read_last))) read_error <= 1;
                     if (rlast) begin
@@ -194,10 +225,13 @@ module ddr_frame_queue (
                             fault <= 1;
                             rs <= R_IDLE;
                         end else begin
-                            stage_full <= 1;
-                            rs <= R_FULL;
+                            rs <= R_PUBLISH;
                         end
                     end
+                end
+                R_PUBLISH: begin
+                    stage_full <= 1;
+                    rs <= R_FULL;
                 end
                 R_FULL: if (stage_done) begin
                     stage_full <= 0;

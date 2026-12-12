@@ -159,7 +159,7 @@ module relay_logic (
         .data(opt_rx_data),.keep(opt_rx_keep),.valid(opt_rx_valid),.last(opt_rx_last),
         .word_data(wdata_ingress),.word_valid(wvalid_ingress),.word_last(wlast_ingress),
         .accept(waccept_ingress),.metadata(wmeta),.rejected(rejected_a));
-    frame_slots #(.SLOT_LOG2(7), .META_WIDTH(60)) ingress (
+    frame_slots #(.SLOT_LOG2(7), .META_WIDTH(60),.UI_BANKED(1)) ingress (
         .reset(reset), .clear_overflow(!armed_a), .wclk(clk_a), .rclk(ui_clk), .wdata(wdata_ingress),
         .wvalid(wvalid_ingress), .wlast(wlast_ingress),
         .waccept(waccept_ingress && armed_a), .wmeta(wmeta), .wready(), .wused(ingress_used),

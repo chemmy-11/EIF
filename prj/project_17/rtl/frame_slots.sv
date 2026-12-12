@@ -3,7 +3,8 @@
 // a descriptor. A slot remains owned by the reader until its final consumption.
 module frame_slots #(
     parameter integer SLOT_LOG2 = 4,
-    parameter integer META_WIDTH = 25
+    parameter integer META_WIDTH = 25,
+    parameter integer UI_BANKED = 0
 ) (
     input  wire reset, clear_overflow,
     input  wire wclk, rclk,
@@ -20,7 +21,6 @@ module frame_slots #(
     output reg  [63:0] rdata
 );
     localparam integer SLOTS = 1 << SLOT_LOG2;
-    (* ram_style="block" *) reg [63:0] data [0:SLOTS*256-1];
     reg [SLOT_LOG2:0] written = 0, consumed = 0;
     wire [SLOT_LOG2:0] consumed_w;
     reg [7:0] windex = 0;
@@ -61,8 +61,6 @@ module frame_slots #(
         end else begin
             if (clear_overflow) overflow <= 0;
             if (wvalid) begin
-                if (wready)
-                    data[{written[SLOT_LOG2-1:0],windex}] <= wdata;
                 if (!wready || (!wlast && &windex)) dropping <= 1;
                 if (wlast) begin
                     if (push) written <= written + 1'b1;
@@ -79,6 +77,38 @@ module frame_slots #(
     always @(posedge rclk) begin
         if (rd_busy) consumed <= 0;
         else if (release_slot && rvalid) consumed <= consumed + 1'b1;
-        if (ren) rdata <= data[{consumed[SLOT_LOG2-1:0],rindex}];
     end
+
+    wire write_word = wvalid && wready;
+    generate if (UI_BANKED) begin : banks
+        // 128 slots: eight independent 16-slot groups. An address stage,
+        // BRAM read and output FF, then 4:1 and 2:1 registered selects.
+        // consumed is stable from W_FETCH through the final AXI B response.
+        wire [63:0] word [0:7];
+        reg [63:0] lo, hi;
+        for (genvar i=0;i<8;i=i+1) begin : bank
+            (* ram_style="block", cascade_height=1 *) reg [63:0] mem [0:4095];
+            (* keep="true" *) reg [11:0] read_addr;
+            reg [63:0] q, pipe;
+            always @(posedge wclk)
+                if (write_word && written[6:4]==i) mem[{written[3:0],windex}] <= wdata;
+            always @(posedge rclk) begin
+                if (ren) read_addr <= {consumed[3:0],rindex};
+                q <= mem[read_addr];
+                pipe <= q;
+            end
+            assign word[i]=pipe;
+        end
+        always @(posedge rclk) begin
+            lo <= word[{1'b0,consumed[5:4]}];
+            hi <= word[{1'b1,consumed[5:4]}];
+            rdata <= consumed[6] ? hi : lo;
+        end
+    end else begin : single
+        (* ram_style="block" *) reg [63:0] data [0:SLOTS*256-1];
+        always @(posedge wclk)
+            if (write_word) data[{written[SLOT_LOG2-1:0],windex}] <= wdata;
+        always @(posedge rclk)
+            if (ren) rdata <= data[{consumed[SLOT_LOG2-1:0],rindex}];
+    end endgenerate
 endmodule

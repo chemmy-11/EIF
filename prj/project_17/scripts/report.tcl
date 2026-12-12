@@ -22,12 +22,16 @@ foreach pin [lsort [get_ports {c0_ddr4_dm_dbi_n[*] eth_* uart_* sfp*}]] {
     puts $ports "[get_property NAME $pin] [get_property DIRECTION $pin] [get_property PACKAGE_PIN $pin] [get_property IOSTANDARD $pin]"
 }
 close $ports
+report_bus_skew -file [file join $kit bus_skew.rpt]
 report_route_status -file [file join $kit route_status.rpt]
 check_timing -verbose -file [file join $kit check_timing.rpt]
 write_checkpoint -force [file join $kit relay17_top_routed.dcp]
 write_debug_probes -force [file join $kit relay17_top.ltx]
 write_mem_info -force [file join $kit relay17_top.mmi]
-write_bitstream -force [file join $kit relay17_top.bit]
+# -include_bit locates the binary in the implementation run directory.
+set bit [file join [get_property DIRECTORY [get_runs impl_1]] relay17_top.bit]
+write_bitstream -force $bit
+file copy -force $bit [file join $kit relay17_top.bit]
 write_hw_platform -include_bit -fixed -force [file join $kit relay17_top.xsa]
 puts PRJ17_BIT_WRITTEN
 
