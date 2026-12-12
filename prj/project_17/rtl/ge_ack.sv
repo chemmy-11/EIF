@@ -45,10 +45,13 @@ module ge_ack (
     reg meta_snapshot;
     reg [10:0] length_snapshot;
     assign metadata = {transfer_snapshot, count_snapshot, fragment_snapshot, meta_snapshot, length_snapshot};
-    wire gpp_ok = frame_count > 0 && frame_count <= 127 &&
+    // For an ACK with no padding the last CRC byte and EOF coincide.
+    // wire_crc is updated by nonblocking assignment; include the live byte.
+    wire [31:0] received_crc = pos==93 ? {wire_crc[23:0],rx_data} : wire_crc;
+    wire gpp_ok = length == 80 && frame_count > 0 && frame_count <= 127 &&
                   (kind == 3 && (fragment == 32'hffffffff || fragment < frame_count)) &&
                   payload_length == {16'd0,length}-32'd80 &&
-                  (ip_pos+1 == length && pos >= 94 ? ~crc_byte(crc,rx_data) : ~crc) == wire_crc;
+                  ~crc == received_crc;
 
     always @(posedge clk) begin
         word_valid <= 0;
