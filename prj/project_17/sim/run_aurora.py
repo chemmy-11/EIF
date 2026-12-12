@@ -50,6 +50,9 @@ for i in range(3):
             if duplicate:
                 assert duplicate.read_bytes()==file.read_bytes()
             else:sources.append(file)
+    example=path/name/"example_design"
+    sources.append(example/(name+"_axi_to_drp.v"))
+    sources.extend(example/"gt"/(name+"_"+f+".v") for f in ("multi_wrapper","ultrascale_rx_userclk","wrapper"))
     sources.extend([path/(name+"_core.v"),path/(name+".v")])
 support=(baseline/"rtl/aurora_shared")
 sources.extend(f for f in sorted(support.glob("*.v")) if f.name!="aurora_64b66b_0_support.v")

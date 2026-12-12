@@ -52,7 +52,7 @@ module relay17_top (
     inout  wire [63:0] c0_ddr4_dq,
     inout  wire [7:0]  c0_ddr4_dqs_t,
     inout  wire [7:0]  c0_ddr4_dqs_c,
-    output wire [7:0]  c0_ddr4_dm_dbi_n,
+    inout  wire [7:0]  c0_ddr4_dm_dbi_n,
 
     output wire        led_link,
     output wire        led_loop

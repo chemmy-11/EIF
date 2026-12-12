@@ -2,6 +2,14 @@ set root [file normalize [file join [file dirname [info script]] ..]]
 set repo [file normalize [file join $root ../..]]
 set out [file join $root out]
 if {[version -short] ne "2023.1"} {error "Use Vivado 2023.1"}
+# The MIG device masks are bidirectional I/Os. An output-only wrapper
+# in the input PR prevented the generated port-level properties from binding.
+set fh [open [file join $root rtl relay17_top.sv] r]
+set top_source [read $fh]
+close $fh
+if {![regexp {inout\s+wire\s+\[7:0\]\s+c0_ddr4_dm_dbi_n} $top_source]} {
+    error "MIG byte-mask pads must be bidirectional"
+}
 set source_sha [string trim [exec git -C $repo rev-parse HEAD]]
 if {[string trim [exec git -C $repo status --porcelain -- prj/project_17]] ne ""} {
     error "Commit prj17 sources before starting the candidate build"

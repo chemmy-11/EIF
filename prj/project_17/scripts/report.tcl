@@ -11,6 +11,19 @@ report_clocks -file [file join $kit clocks.rpt]
 report_clock_interaction -file [file join $kit clock_interaction.rpt]
 report_methodology -file [file join $kit methodology.rpt]
 report_ip_status -file [file join $kit ip_status.rpt]
+# Check the physical top-level I/O after XDC/IP scoping and route.
+set ports [open [file join $kit board_bindings.rpt] w]
+foreach type {GTHE3_CHANNEL GTHE3_COMMON IDELAYE3} {
+    foreach cell [lsort [get_cells -quiet -hier -filter "REF_NAME == $type"]] {
+        puts $ports "$type [get_property LOC $cell] $cell"
+    }
+}
+foreach pin [lsort [get_ports {c0_ddr4_dm_dbi_n[*] eth_* uart_* sfp*}]] {
+    puts $ports "[get_property NAME $pin] [get_property DIRECTION $pin] [get_property PACKAGE_PIN $pin] [get_property IOSTANDARD $pin]"
+}
+close $ports
+report_route_status -file [file join $kit route_status.rpt]
+check_timing -verbose -file [file join $kit check_timing.rpt]
 write_checkpoint -force [file join $kit relay17_top_routed.dcp]
 write_debug_probes -force [file join $kit relay17_top.ltx]
 write_mem_info -force [file join $kit relay17_top.mmi]
