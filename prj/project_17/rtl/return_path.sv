@@ -14,7 +14,8 @@ module return_path (
     wire [10:0] size;
     wire [10:0] last_byte=size-1'b1;
     wire [2:0] shift=3'd0-size[2:0];
-    wire available, load=!active && available;
+    wire available;
+    wire load=!active && available;
     wire advance=active && ready;
     assign valid=active;
     assign last=pos==last_byte[10:3];
