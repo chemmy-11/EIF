@@ -50,16 +50,55 @@ $pair='D:/kits/prj16_pc1_as3_offline_20261212.zip'
 & $py sim/prepare.py --vectors-repo D:/GSnFPipe-FPGA-PP
 & $py scripts/hidden.py fw_replay $py "$q/sim/test_firmware.py"
 & $py scripts/hidden.py fast $py "$q/sim/run_fast.py"
+& $py scripts/hidden.py ack_extra $py "$q/sim/ack_extra.py" --vectors-repo D:/GSnFPipe-FPGA-PP
+& $py scripts/hidden.py banks $py "$q/sim/test_banks.py"
 & $py scripts/hidden.py fw_rtl $py "$q/sim/test_firmware.py" --apply-rtl
 & $py scripts/hidden.py mig $py "$q/sim/run_mig.py"
 & $py scripts/hidden.py gt $py "$q/sim/run_aurora.py"
-& $py sim/audit_frames.py
-& $py sim/test_dual_uart.py --log out/dual_uart.jsonl
-& $py sim/audit_effective_xci.py $pair
+& $py sim/audit_frames.py > out/frame_audit.json
+& $py sim/test_dual_uart.py --log out/dual_uart.jsonl > out/dual_uart_results.json
+& $py sim/audit_effective_xci.py $pair > out/xci_check.json
 & $py scripts/hidden.py pair_check $py "$q/sim/test_pair.py" $pair
+# Read the pinned wheel only after verifying every file in the source kit.
+& $py sim/verify_pair_zip.py $pair > out/pc1_clean.log
+$v='D:/Xilinx/Vivado/2023.1'
+$env:PATH="$v/lib/win64.o;$v/bin/unwrapped/win64.o;$env:PATH"
+$env:TCL_LIBRARY="$v/tps/tcl/tcl8.5"
+& $py scripts/hidden.py loaders "$v/bin/unwrapped/win64.o/tclsh85t.exe" "$q/sim/test_loaders.tcl"
+& $py scripts/audit_routed.py
+& $py scripts/audit_offline.py
 ~~~
 
 `sim/run_mig.py` 从本次生成的官方例程读取 VHDL、Verilog 和库清单，替换例程流量源，接入生产队列、G2、AXI 接口和 JEDEC 器件模型。AXI 负向测试单用行为存储器。GT 模型、MIG 数据通路和双 UART 回放分别保留证据，未进行整板电气仿真。双串口测试中 B 端复用实际 RTL 输出字，A 端用生产解析器加寄存器替身。程序波特率实测、载荷下时延和上板都留 R6/S6。
+
+## 取件与证据
+
+PowerShell 7 和 Python 3.11 以上版本。以 Release 中 PICKUP.md 给出的 ZIP SHA-256 验证下载，再解压。kit 内的脚本可复验两包。执行位置为解压后的 kit 根目录。
+
+~~~powershell
+python scripts/check_delivery.py ../prj17_pc2_r3_20261212_kit.zip --sha256 $kitSHA
+python scripts/check_delivery.py ../prj17_pc2_r3_20261212_evidence.zip --type evidence --sha256 $evidenceSHA
+~~~
+
+kit 内有独立 bit/LTX、含同一 bit 的 XSA、MMI、单独下载的应用 ELF、BSP、五组探针、驱动和报告。evidence 内有同次布线 DCP、实际 XCI、例程仿真命令、各次原始结果与波形。诊断记录只用于解释修复过程。应用逻辑的运行时基准是当前硬件报告。verify_pair_zip.py 在核验整个 PC1 套件后提取同版 pyserial 轮包。重打包须先审阅报告、保存 out/ACCEPTANCE.md，使用本次 build.console.log 的 PRJ17_SOURCE_SHA。构建时应从固定源码提交启动，再切换到对应交付提交执行复验和打包。RTL、IP、XDC、固件、实现脚本必须无变化。
+
+~~~powershell
+$build = ((Select-String -Path out/build.console.log -Pattern '^PRJ17_SOURCE_SHA=').Line -split '=')[1]
+python scripts/package.py --build $build --label prj17_pc2_r3_20261212 --release out/release
+& $py scripts/hidden.py r5 $py "$q/scripts/rehearse.py" "$q/out/release"
+~~~
+
+## ILA 探针
+
+各列内信号按高位到低位排列。实际探针名称和展开位以同包 LTX 为准。低电平常量可能被拆成常量网。按时钟域独立触发，跨域关联用命令号、帧计数和包标识。DDR 校准先看 ddr_ila 的 probe0[7]。
+
+| 核及域 | probe0[7:0] | probe1[63:0] | probe2[31:0] | probe3[7:0] | probe4[63:0] |
+| --- | --- | --- | --- | --- | --- |
+| gate_ila / clk_b | B lane、channel、soft、hard、fault4、TX ready、last、valid | PL tick | 剩余 tick | B TX keep | B TX data |
+| ddr_ila / ui_clk | 校准、AW valid、AW ready、W valid、W ready、B valid、AR valid、R valid | committed、retired | AWADDR | DDR 占用 | 26 位零、fault1、BRESP、RRESP、RLAST、ARADDR |
+| l1_ila / clk_a | A lane、channel、soft、hard、RX valid、last、fault0、reset | A 返向 ACK、A 拒绝 | RX keep 低 8 位 | 入口占用 | A RX data |
+| l2_ila / clk_c | C lane、channel、soft、hard、RX valid、last、fault2、reset | C 接收、C 拒绝 | C 返向 ACK | 出口占用 | C RX data |
+| ge_ila / clk_mac | DV、RX_ER、EN、TX_ER、fault5、fault3、2 位零 | 48 位零、RX、TX | 已发帧数 | GMII TX | 零 |
 
 ## 资料
 

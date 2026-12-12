@@ -88,4 +88,3 @@ run("xsim","tb_ack","-runall","--log","ack_results.log")
 report=(out/"ack_results.log").read_text(errors="replace")
 print(report)
 assert "R3_ALL_ACK_PASS" in report and "Fatal:" not in report
-

@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 import hashlib
 import json
+import re
 import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 from check_delivery import verify,sha
@@ -25,6 +26,11 @@ build=git("rev-parse",args.build)
 head=git("rev-parse","HEAD")
 assert not git("diff","--name-only",build,head,"--","prj/project_17/rtl","prj/project_17/ip",
                "prj/project_17/xdc","prj/project_17/fw","prj/project_15")
+log=(out/"build.console.log").read_text(errors="replace")
+assert f"PRJ17_SOURCE_SHA={build}" in log
+assert (out/"routed/relay17_top.xsa").is_file()
+for fname in ("build.tcl","resume_route.tcl","report.tcl","create_control.tcl","generate_ip.tcl"):
+    assert not git("diff","--name-only",build,head,"--",f"prj/project_17/scripts/{fname}")
 release=args.release
 release.mkdir(exist_ok=True,parents=True)
 report=out/"ACCEPTANCE.md"
@@ -71,10 +77,19 @@ def build_zip(kind):
         for name in tracked:
             if name:add("sources/"+name,repo/name)
         for file in sorted((out/"sim_vectors").glob("*")):
-            if file.suffix in {".json",".hex",".md"}:add("vectors/"+file.name,file)
+            if file.suffix in {".json",".hex",".md",".py"}:add("vectors/"+file.name,file)
     else:
         add("hw/relay17_top_routed.dcp",out/"routed/relay17_top_routed.dcp")
+        # Diagnostic attempts have their own namespace. Never package an obsolete binary.
+        first=out/"fail_9e49aad"
+        for name in ("endpoints.tsv","negative.rpt","build.console.log","routed/timing.rpt","routed/cdc.rpt","routed/board_bindings.rpt"):
+            if (first/name).is_file():add("diagnostics/9e49aad/"+name,first/name)
         for f in sorted(out.glob("*")):
+            if f.name in {"doc.txt","smoke.console.log","fast_audit.json","ci.console.log"}:continue
+            if ".backup." in f.name:continue
+            if f.name.startswith(("dm_first","first_","ack_fail","analyze_slack","gt_missing","pre_synth","preflight_","xvlog_order_")):
+                add("diagnostics/earlier/"+f.name,f)
+                continue
             if f.is_file() and f.suffix in {".log",".rpt",".json",".jsonl",".txt"} and f.name!="BUILD.json" and "evidence/"+f.name not in files:
                 add("evidence/"+f.name,f)
         for f in ["sim_vectors","xsim_ddr","xsim_fast","xsim_gt","firmware_replay","pair"]:
@@ -93,6 +108,10 @@ def build_zip(kind):
         add("runs/top_synth.tcl",out/"vivado/prj17.runs/synth_1/relay17_top.tcl")
         add("runs/impl.tcl",out/"vivado/prj17.runs/impl_1/relay17_top.tcl")
         add("runs/prj17.xpr",out/"vivado/prj17.xpr")
+    for name,f in files.items():
+        if f.suffix.lower() in (".txt",".log",".json",".jsonl",".py",".tcl",".md",".xpr"):
+            if re.search(rb"github_pat_|gh[pousr]_[A-Za-z0-9]{29,}|BEGIN .*PRIVATE KEY|Authorization: Bearer|password=|XILINXD_LICENSE_FILE=",f.read_bytes(),flags=re.I):
+                raise ValueError(f"review private data before packaging {name}")
     listing="".join(f"{sha(files[name])}  {name}\n" for name in sorted(files))
     with ZipFile(path,"x",ZIP_DEFLATED,compresslevel=5) as z:
         for name,f in sorted(files.items()):

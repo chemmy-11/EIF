@@ -50,7 +50,11 @@ def audit(root):
             ends.append(va+nmem)
     assert ends and max(ends)<0xe000
     text=ltx.read_text(encoding="utf8")
-    json.loads(text)
+    cores=json.loads(text)["ltx_root"]["ltx_data"][0]["debug_cores"]
+    ilas=[c for c in cores if c["type"].startswith("ILA")]
+    assert len(ilas)==5 and len({c["uuid"] for c in ilas})==5
+    for c in ilas:
+        assert set(p["portIndex"] for p in c["pins"])==set(range(5)),c["name"]
     for key in ["gate_ila","ddr_ila","l1_ila","l2_ila","ge_ila"]:
         assert key in text,key
     print("R5_BIT_XSA_BSP_ELF_PASS",dict(bit=sha(bit),ltx=sha(ltx),xsa=sha(xsa),
@@ -60,6 +64,15 @@ def audit(root):
     assert checks["R6"]==checks["S6"]=="NOT_TESTED"
     assert (root/"pc/dual_uart.py").is_file() and (root/"pc/s0c1.py").is_file()
     assert build["driver"]==sha(root/"pc/dual_uart.py")
+    hardware=json.loads((root/"evidence/hardware_audit.json").read_text(encoding="utf8"))
+    for name,h in hardware["hashes"].items():
+        if name.endswith(".dcp"):
+            assert build["routed_dcp"]==h
+        else:assert sha(hw/name)==h,name
+    assert all((root/"pc"/n).read_bytes()==(root/"sources/prj/project_17/pc"/n).read_bytes()
+               for n in ("dual_uart.py","s0c1.py","requirements.txt","ports.example.json"))
+    assert (root/"wheels/pyserial-3.5-py2.py3-none-any.whl").is_file()
+    print("R5_REPORTS_AND_DRIVER_PASS",build["source_sha"],build["synthesis_sha"],build["driver"])
     return build
 
 def verify(path,digest,kind):
@@ -82,6 +95,15 @@ def verify(path,digest,kind):
         for want,name in entries:
             assert sha(root/name)==want,name
         if kind=="kit":audit(root)
+        if kind=="evidence":
+            build=json.loads((root/"BUILD.json").read_text())
+            assert sha(root/"hw/relay17_top_routed.dcp")==build["routed_dcp"]
+            for name,h in json.loads((root/"evidence/offline.json").read_text())["raw_sha256"].items():
+                f=(root/("raw" if "/" in name else "evidence")/name)
+                assert sha(f)==h,name
+            for name,row in json.loads((root/"evidence/xci_check.json").read_text()).items():
+                assert sha(root/f"xci/{name}/{name}.xci")==row["prj17_regenerated_sha256"]
+            print("R5_DCP_XCI_RESULTS_PASS",build["routed_dcp"])
         print("ZIP_PASS",kind,"payload_files",len(entries),"bytes",path.stat().st_size,"sha256",got)
 
 if __name__=="__main__":
