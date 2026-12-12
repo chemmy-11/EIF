@@ -100,6 +100,10 @@ python scripts/package.py --build $build --label prj17_pc2_r3_20261212 --release
 | l2_ila / clk_c | C lane、channel、soft、hard、RX valid、last、fault2、reset | C 接收、C 拒绝 | C 返向 ACK | 出口占用 | C RX data |
 | ge_ila / clk_mac | DV、RX_ER、EN、TX_ER、fault5、fault3、2 位零 | 48 位零、RX、TX | 已发帧数 | GMII TX | 零 |
 
+## 实现复核
+
+300 MHz 入口按 8 组各 16 槽独立缓存。读取地址、RAM、输出和选择分级流水。队列锁存入口描述符后分拍检查授权，读回也先寄存再写入跨时钟暂存区。每次全量顶层综合后，检查实际 RAM 实例覆盖 0 到 7 组，再开始布局。检查 out/memory_map.rpt 和 build.console.log 的 PRJ17_BANKS。未降低 UI 时钟，未增加本工程的假路径。关于深 RAM 分解和工程模式增量综合，见 [UG949 2023.1](https://docs.amd.com/r/2023.1-English/ug949-vivado-design-methodology/Decomposing-Deeper-Memory-Configurations-for-Balanced-Power-and-Clock-Frequency) 和 [UG901 2023.1](https://docs.amd.com/r/2023.1-English/ug901-vivado-synthesis/Setting-Up-Incremental-Synthesis-in-Project-Mode)。
+
 ## 资料
 
 引脚见 xdc/relay17_board.xdc 中每组来源和 KU_IO.xdc，三口共享逻辑对照 [A-S0 原件](https://github.com/chemmy-11/GSnFPipe-FPGA-PP/blob/43fd68b2b4af0d584bdb14000062e165ba7421ba/acceptance/A_S0_dualboard.md)。[PG074 接收](https://docs.amd.com/r/en-US/pg074-aurora-64b66b/Receiving-Data) 和 [发送](https://docs.amd.com/r/en-US/pg074-aurora-64b66b/Transmitting-Data) 为在线 v13 语义参考，实际接口按 2023.1 生成的三路核和仿真核验。DDR 使用 [PG150](https://docs.amd.com/r/en-US/pg150-ultrascale-memory-ip/AXI4-Slave-Interface-Parameters) 的 UI/AXI 口和实际 ddr4_0 512 位 AXI、64 位物理接口。异步 FIFO 的写域同步复位和忙期屏蔽见 [UG974 2023.1](https://docs.amd.com/r/2023.1-English/ug974-vivado-ultrascale-libraries/XPM_FIFO_ASYNC)，计数器单步跨域见 [XPM_CDC_GRAY](https://docs.amd.com/r/2023.1-English/ug974-vivado-ultrascale-libraries/XPM_CDC_GRAY)。XSA 嵌入位流按 [UG835](https://docs.amd.com/r/2023.1-English/ug835-vivado-tcl-commands/write_hw_platform) 逐字节核验。

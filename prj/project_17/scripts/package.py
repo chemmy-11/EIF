@@ -28,6 +28,9 @@ assert not git("diff","--name-only",build,head,"--","prj/project_17/rtl","prj/pr
                "prj/project_17/xdc","prj/project_17/fw","prj/project_15")
 log=(out/"build.console.log").read_text(errors="replace")
 assert f"PRJ17_SOURCE_SHA={build}" in log
+assert "PRJ17_BANKS=0 1 2 3 4 5 6 7" in log
+assert "Incremental synthesis run: yes" not in log
+assert (out/"memory_map.rpt").stat().st_size>512
 assert (out/"routed/relay17_top.xsa").is_file()
 for fname in ("build.tcl","resume_route.tcl","report.tcl","create_control.tcl","generate_ip.tcl"):
     assert not git("diff","--name-only",build,head,"--",f"prj/project_17/scripts/{fname}")
@@ -81,6 +84,7 @@ def build_zip(kind):
     else:
         add("hw/relay17_top_routed.dcp",out/"routed/relay17_top_routed.dcp")
         # Diagnostic attempts have their own namespace. Never package an obsolete binary.
+        folder("diagnostics/reject_incremental",out/"reject_incremental",{".log"})
         first=out/"fail_9e49aad"
         for name in ("endpoints.tsv","negative.rpt","build.console.log","routed/timing.rpt","routed/cdc.rpt","routed/board_bindings.rpt"):
             if (first/name).is_file():add("diagnostics/9e49aad/"+name,first/name)
