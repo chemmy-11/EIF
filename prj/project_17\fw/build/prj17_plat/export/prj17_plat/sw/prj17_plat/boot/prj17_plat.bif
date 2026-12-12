@@ -1,0 +1,6 @@
+/*prj17_plat*/
+the_ROM_image:
+{
+   <bitstream> 
+   <elf> 
+}

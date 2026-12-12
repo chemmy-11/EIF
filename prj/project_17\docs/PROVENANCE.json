@@ -1,0 +1,247 @@
+[
+ {
+  "src": "prj/project_15/rtl/aurora_shared/aurora_64b66b_0_clock_module.v",
+  "dst": "rtl/aurora_shared/aurora_64b66b_0_clock_module.v",
+  "bytes": 5098,
+  "sha256": "61c66e3bf029475523734437d4c1b9e8df6ac2aefb2da37ffeed36936c5abeb3",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/aurora_shared/aurora_64b66b_0_gt_common_wrapper.v",
+  "dst": "rtl/aurora_shared/aurora_64b66b_0_gt_common_wrapper.v",
+  "bytes": 4364,
+  "sha256": "ba62b439900fa297cbc2a43c6acf07fb8778b09889d4dd6d4da305938a84dd70",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/aurora_shared/aurora_64b66b_0_gt_gthe3_common_wrapper.v",
+  "dst": "rtl/aurora_shared/aurora_64b66b_0_gt_gthe3_common_wrapper.v",
+  "bytes": 19941,
+  "sha256": "f0b6f5281d419c368152566017333e4f620ac4412e4dba81f4602b6fb2a3986f",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/aurora_shared/aurora_64b66b_0_support.v",
+  "dst": "rtl/aurora_shared/aurora_64b66b_0_support.v",
+  "bytes": 20243,
+  "sha256": "35de022e783bf6bf5cbb315ff7c719678bc2a0a4269ae93956292a5d81b3eae5",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/aurora_shared/aurora_64b66b_0_support_ext.v",
+  "dst": "rtl/aurora_shared/aurora_64b66b_0_support_ext.v",
+  "bytes": 21011,
+  "sha256": "93bedb78cc5c57368c05d8a96dd48a22cf0475f69f1f5649fab1b18a5f8bb664",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/aurora_shared/aurora_64b66b_0_support_reset_logic.v",
+  "dst": "rtl/aurora_shared/aurora_64b66b_0_support_reset_logic.v",
+  "bytes": 11411,
+  "sha256": "1e4302b5ab7197b08e66ce7757646b607ca1e4d796caf51f33851e3e328479ba",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/aurora_shared/aurora_64b66b_0_ultrascale_tx_userclk.v",
+  "dst": "rtl/aurora_shared/aurora_64b66b_0_ultrascale_tx_userclk.v",
+  "bytes": 6784,
+  "sha256": "d56e3cf3379339a8b6e539dbbe93c9fbdce38a361efea38b986b04b9b1cc6404",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/aurora_shared/aurora_64b66b_1_support_shared.v",
+  "dst": "rtl/aurora_shared/aurora_64b66b_1_support_shared.v",
+  "bytes": 6723,
+  "sha256": "caf8becfdb53dcedc138e4309d0d661d6364f1767693ca31ef69ef506ad7e78c",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/aurora_shared/aurora_64b66b_2_support_shared.v",
+  "dst": "rtl/aurora_shared/aurora_64b66b_2_support_shared.v",
+  "bytes": 6710,
+  "sha256": "6316403845e0247a6c91e647421413b56b4477ca348517043d1236bee96d1f89",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/aurora_shared/gtwizard_ultrascale_v1_7_gthe3_common.v",
+  "dst": "rtl/aurora_shared/gtwizard_ultrascale_v1_7_gthe3_common.v",
+  "bytes": 37351,
+  "sha256": "0178cb2a5e83a6f546626f975412f31b328bc3f6ab7d2a325891c46e819bfc99",
+  "note": "aurora shared logic"
+ },
+ {
+  "src": "prj/project_15/rtl/rgmii/gmii_to_rgmii.v",
+  "dst": "rtl/rgmii/gmii_to_rgmii.v",
+  "bytes": 2540,
+  "sha256": "7e6bceb62b1e1be5b26ee38ed5f897dd16f2acacffcf83051b6d81c86908dfca",
+  "note": "prj15 reuse"
+ },
+ {
+  "src": "prj/project_15/rtl/rgmii/rgmii_rx_fix2.v",
+  "dst": "rtl/rgmii/rgmii_rx_fix2.v",
+  "bytes": 5116,
+  "sha256": "96e5e85fc7981456e629f1de1f9b2c1764355f0694559278ff16e4ee8683bac9",
+  "note": "prj15 reuse"
+ },
+ {
+  "src": "prj/project_15/rtl/rgmii/rgmii_tx.v",
+  "dst": "rtl/rgmii/rgmii_tx.v",
+  "bytes": 3641,
+  "sha256": "0a65fea3252e4e7f71ba2c25ab2b8d1243d41e0be93202602b557ec504250bed",
+  "note": "prj15 reuse"
+ },
+ {
+  "src": "prj/project_15/rtl/async_fifo.v",
+  "dst": "rtl/common/async_fifo.v",
+  "bytes": 3981,
+  "sha256": "1c78fb3f4063ad57bd96f4a3b474849c5d17ee419e86573aba7d6178bc651878",
+  "note": "prj15 reuse"
+ },
+ {
+  "src": "prj/project_15/rtl/axis_word_pack.v",
+  "dst": "rtl/common/axis_word_pack.v",
+  "bytes": 8437,
+  "sha256": "74ab46064a9433968de8719cb105a25cd7e5d365559d79fe0255c67e53d67a56",
+  "note": "prj15 reuse"
+ },
+ {
+  "src": "prj/project_15/rtl/axis_word_unpack.v",
+  "dst": "rtl/common/axis_word_unpack.v",
+  "bytes": 9174,
+  "sha256": "f49ea700291401323b5496c6e2de3e44c0daab959014b249f3fb7f6338957250",
+  "note": "prj15 reuse"
+ },
+ {
+  "src": "prj/project_15/rtl/axis_word_unpack_f.v",
+  "dst": "rtl/common/axis_word_unpack_f.v",
+  "bytes": 4550,
+  "sha256": "e902ff1c071abc8d6cbe72a4f65f4d9d7b0e02457a38344de05fabb3f8ee4e46",
+  "note": "prj15 reuse"
+ },
+ {
+  "src": "prj/project_15/vendor/verilog-ethernet/.gitattributes",
+  "dst": "vendor/verilog-ethernet/.gitattributes",
+  "bytes": 42,
+  "sha256": "afb2e2b90dd67da3d66bb08a4ea901102b71f5c2a08fb3b22d6e5cb530d7f57f",
+  "note": "vendor"
+ },
+ {
+  "src": "prj/project_15/vendor/verilog-ethernet/COPYING",
+  "dst": "vendor/verilog-ethernet/COPYING",
+  "bytes": 1062,
+  "sha256": "8ea57f95365e9b16a5b516f422b71269183a1ae53bab5878ae6d69039e58fe77",
+  "note": "vendor"
+ },
+ {
+  "src": "prj/project_15/vendor/verilog-ethernet/VENDOR.md",
+  "dst": "vendor/verilog-ethernet/VENDOR.md",
+  "bytes": 2825,
+  "sha256": "c77ac6f3b25e86dddaf6748124650d87e7e6b1b838966f6d8aef9233046d1cb2",
+  "note": "vendor"
+ },
+ {
+  "src": "prj/project_15/vendor/verilog-ethernet/rtl/axis_gmii_rx.v",
+  "dst": "vendor/verilog-ethernet/rtl/axis_gmii_rx.v",
+  "bytes": 10593,
+  "sha256": "70d8e8c8ebfd22b8b1ffed7c077864c1944217a3e844f79cd3807cc41cf449d7",
+  "note": "vendor"
+ },
+ {
+  "src": "prj/project_15/vendor/verilog-ethernet/rtl/axis_gmii_tx.v",
+  "dst": "vendor/verilog-ethernet/rtl/axis_gmii_tx.v",
+  "bytes": 13673,
+  "sha256": "6803d245a1482269f234f84d00739a23ecdeb4ca06340570454ad78f98550229",
+  "note": "vendor"
+ },
+ {
+  "src": "prj/project_15/vendor/verilog-ethernet/rtl/lfsr.v",
+  "dst": "vendor/verilog-ethernet/rtl/lfsr.v",
+  "bytes": 16327,
+  "sha256": "5502c8203b0dfc7246c1a2de93e60c199ded3c1d7840b106350d714f72a9a079",
+  "note": "vendor"
+ },
+ {
+  "src": "prj/project_15/rtl/relay3_beat_fifo.v",
+  "dst": "ref/relay3_beat_fifo.v",
+  "bytes": 7125,
+  "sha256": "516e005625915340acad2588a0a9e61ee24e0b29a6aee8704cac2976ba1a894f",
+  "note": "reference candidate"
+ },
+ {
+  "src": "prj/project_15/rtl/relay3_core.v",
+  "dst": "ref/relay3_core.v",
+  "bytes": 21526,
+  "sha256": "e440ecc4a7ad88fe059b71c2f2b26f116775ca80a3f92c0e14a0353fe5300d99",
+  "note": "reference candidate"
+ },
+ {
+  "src": "prj/project_15/rtl/relay3_mac.v",
+  "dst": "ref/relay3_mac.v",
+  "bytes": 4711,
+  "sha256": "f9fa027418920e46b9d21c47d2db681068c1782edf2d8de365dace2fa4fba461",
+  "note": "reference candidate"
+ },
+ {
+  "src": "prj/project_15/rtl/relay3_rewrap.v",
+  "dst": "ref/relay3_rewrap.v",
+  "bytes": 3709,
+  "sha256": "4f8e8eccdb31515df23cdcc4804236bbf1dbe464c5358ca2375c0fa663b29a1e",
+  "note": "reference candidate"
+ },
+ {
+  "src": "prj/project_15/rtl/relay3_rx_buf.v",
+  "dst": "ref/relay3_rx_buf.v",
+  "bytes": 5028,
+  "sha256": "7f263584d7cef20eec52e49d4d08c29d35607376aaf6cc10d583eca3f36ffb80",
+  "note": "reference candidate"
+ },
+ {
+  "src": "prj/project_15/rtl/relay3_top.v",
+  "dst": "ref/relay3_top.v",
+  "bytes": 16916,
+  "sha256": "156a719ef3c713d719db1b1ed7403d1351e167bb55d0e02ca4aece3a4229d984",
+  "note": "reference candidate"
+ },
+ {
+  "src": "prj/project_15/rtl/p2/eth_rewrap.v",
+  "dst": "ref/eth_rewrap.v",
+  "bytes": 13680,
+  "sha256": "911e7374d3e8e7f133f3252be888e74aaa00866695158ee7be9e2d7bda944551",
+  "note": "reference candidate"
+ },
+ {
+  "src": "prj/project_15/rtl/p2/ipv4_packet_extract.v",
+  "dst": "ref/ipv4_packet_extract.v",
+  "bytes": 17640,
+  "sha256": "cebdab5e0c849bf6632e93d0c63542a44f01401078db4b40f23aea1a767860b4",
+  "note": "reference candidate"
+ },
+ {
+  "src": "prj/project_15/ip/aurora_64b66b_0/aurora_64b66b_0.xci",
+  "dst": "ip/aurora_64b66b_0/aurora_64b66b_0.xci",
+  "bytes": 58032,
+  "sha256": "8dae7150bda8908c44b36511924294ada9f9b2c69912ca076f0d94835fcaec9a",
+  "note": "aurora ip"
+ },
+ {
+  "src": "prj/project_15/ip/aurora_64b66b_1/aurora_64b66b_1.xci",
+  "dst": "ip/aurora_64b66b_1/aurora_64b66b_1.xci",
+  "bytes": 58025,
+  "sha256": "3738168b3746cbb845fef30d5446210ad27c93d6f0770228b1fe749d347d36df",
+  "note": "aurora ip"
+ },
+ {
+  "src": "prj/project_15/ip/aurora_64b66b_2/aurora_64b66b_2.xci",
+  "dst": "ip/aurora_64b66b_2/aurora_64b66b_2.xci",
+  "bytes": 58032,
+  "sha256": "c79c6ad5700c8b9cc013ff285634afb57a38727001966cd06c4088e391ffd55c",
+  "note": "aurora ip"
+ },
+ {
+  "src": "prj/project_10/prj_uiclk/ip/ddr4_0/ddr4_0.xci",
+  "dst": "ip/ddr4_0/ddr4_0.xci",
+  "bytes": 53893,
+  "sha256": "66581e160399e43d1c0322d3ab4e341977d220a7f66dec2279fe3d1cf3c71880",
+  "note": "ddr4 mig ip (prj10 board proven)"
+ }
+]
