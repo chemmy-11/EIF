@@ -135,7 +135,7 @@ module relay_logic (
         else if (faults[3] || faults[5]) mac_error<=1;
     single_bit output_fault(clk_c,faults[2] || rejected_c!=0,tx_clk,out_error);
     single_bit return_fault(mac_clk,mac_error,tx_clk,reverse_error);
-    wire frame_error;
+    wire frame_error,armed_a;
     reg [31:0] reject_base;
     always @(posedge clk_a) if (!armed_a || rst_a) reject_base<=rejected_a;
     single_bit ingress_fault(clk_a,rejected_a!=reject_base,tx_clk,frame_error);
@@ -145,7 +145,7 @@ module relay_logic (
     wire [7:0] index_ingress;
     wire wvalid_ingress, wlast_ingress, waccept_ingress;
     wire rvalid_ingress, ren_ingress, release_ingress;
-    wire armed_a, armed_ui_wire;
+    wire armed_ui_wire;
     reg armed_ui;
     wire [31:0] rejected;
     wire [7:0] peak;
