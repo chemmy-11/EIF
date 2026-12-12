@@ -46,7 +46,7 @@ set_property STEPS.SYNTH_DESIGN.ARGS.FLATTEN_HIERARCHY rebuilt [get_runs synth_1
 update_compile_order -fileset sources_1
 set_param general.maxThreads 4
 # UG901. Never use a stale partition for the banked ingress.
-set_property AUTO_INCREMENTAL_CHECKPOINT false [get_runs synth_1]
+set_property AUTO_INCREMENTAL_CHECKPOINT 0 [get_runs synth_1]
 reset_property INCREMENTAL_CHECKPOINT [get_runs synth_1]
 if {[get_property STATUS [get_runs synth_1]] ne "Not started"} {
     reset_run synth_1
