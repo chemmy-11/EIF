@@ -38,4 +38,3 @@ with tempfile.TemporaryDirectory(prefix="r5_") as temp:
     run("-c","import sys;sys.path.insert(0,'pc');import serial,s0c1,dual_uart;assert serial.__version__=='3.5';print('CLEAN_IMPORT_PASS',serial.__version__,dual_uart.Controller)")
     run(project/"sim/test_dual_uart.py","--log",root/"replay.jsonl")
     print("R5_S5_CLEAN_PASS",json.loads(files["BUILD.json"])["source_sha"],"no JTAG, no real serial ports")
-

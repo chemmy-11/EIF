@@ -45,15 +45,40 @@ set_property TOP relay17_top [current_fileset]
 set_property STEPS.SYNTH_DESIGN.ARGS.FLATTEN_HIERARCHY rebuilt [get_runs synth_1]
 update_compile_order -fileset sources_1
 set_param general.maxThreads 4
+# UG901. Never use a stale partition for the banked ingress.
+set_property AUTO_INCREMENTAL_CHECKPOINT false [get_runs synth_1]
+reset_property INCREMENTAL_CHECKPOINT [get_runs synth_1]
 if {[get_property STATUS [get_runs synth_1]] ne "Not started"} {
     reset_run synth_1
 }
-launch_runs synth_1 -jobs 2
+if {[get_property AUTO_INCREMENTAL_CHECKPOINT [get_runs synth_1]] ||
+    [get_property INCREMENTAL_CHECKPOINT [get_runs synth_1]] ne ""} {
+    error "Unexpected reference checkpoint"
+}
+launch_runs synth_1 -jobs 1
 wait_on_run synth_1
 if {[get_property PROGRESS [get_runs synth_1]] ne "100%" ||
     ![string match {*Complete!*} [get_property STATUS [get_runs synth_1]]]} {
     error "Synth failed: [get_property STATUS [get_runs synth_1]]"
 }
+set fh [open [file join [get_property DIRECTORY [get_runs synth_1]] runme.log] r]
+set details [read $fh]
+close $fh
+if {[regexp {Incremental synthesis run: yes|Command: read_checkpoint .*incremental} $details]} {
+    error "Refusing incremental synthesis"
+}
+open_run synth_1
+set banks {}
+set fp [open [file join $out memory_map.rpt] w]
+foreach cell [lsort [get_cells -hier -filter {NAME =~ *logic_path/ingress/* && REF_NAME =~ RAMB*}]] {
+    puts $fp "[get_property REF_NAME $cell] $cell"
+    if {[regexp {bank\[([0-7])\]} $cell -> b]} {lappend banks $b}
+}
+close $fp
+set banks [lsort -unique $banks]
+puts "PRJ17_BANKS=$banks"
+if {[llength $banks] != 8} {error "Check synthesized RAM mapping against all eight ingress banks"}
+close_design
 close_project
 source [file join $root scripts resume_route.tcl]
 
