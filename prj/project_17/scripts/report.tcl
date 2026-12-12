@@ -1,0 +1,20 @@
+set root [file normalize [file join [file dirname [info script]] ..]]
+set kit [file join $root out routed]
+file mkdir $kit
+report_timing_summary -delay_type min_max -check_timing_verbose -report_unconstrained -file [file join $kit timing.rpt]
+report_pulse_width -file [file join $kit pulse_width.rpt]
+report_cdc -details -file [file join $kit cdc.rpt]
+report_drc -file [file join $kit drc.rpt]
+report_utilization -file [file join $kit utilization.rpt]
+report_io -file [file join $kit io.rpt]
+report_clocks -file [file join $kit clocks.rpt]
+report_clock_interaction -file [file join $kit clock_interaction.rpt]
+report_methodology -file [file join $kit methodology.rpt]
+report_ip_status -file [file join $kit ip_status.rpt]
+write_checkpoint -force [file join $kit relay17_top_routed.dcp]
+write_debug_probes -force [file join $kit relay17_top.ltx]
+write_mem_info -force [file join $kit relay17_top.mmi]
+write_bitstream -force [file join $kit relay17_top.bit]
+write_hw_platform -include_bit -fixed -force [file join $kit relay17_top.xsa]
+puts PRJ17_BIT_WRITTEN
+
