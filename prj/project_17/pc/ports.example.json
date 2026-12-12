@@ -1,0 +1,4 @@
+{
+  "ports": ["COM6", "COM_RELAY"],
+  "timeout_seconds": 0.75
+}
