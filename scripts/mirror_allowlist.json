@@ -3,6 +3,12 @@
   "note": "镜像门禁白名单（SPEC §4 检查 11 / 用户裁决 D1）。只有「归一（去 UTF-8 BOM + vault 侧 15266→*** + CRLF→LF）后仍不相等」或「docs 有而 vault 无此相对路径」的条目才允许登记；path 相对 docs/，正斜杠分隔；kind ∈ {drift, docs-only}；since = 登记日期（差异起始日可考时写进 reason）。reason 为空 → ci_check 自身 FAIL。归一后已经相等的文件不许登记（会被 [提示] 报告为多余条目）。｜2026-10-24 收口：原 15 条（drift 9 + docs-only 6）中 7 条「纯目录改名」漂移已按最小编辑 resync 进 docs/ 并删除登记（docs 侧只把 `AI-Infra系统设计/` 换成 `GSnFPipe系统设计与指导文档/`，未整体覆盖）。现存 8 条 = drift 2（docs/README.md 的定位差异；追踪_cross_短期待办_2026-10-10.md 的有意去链接）+ docs-only 6（同内容换路径 / 仓库原创）。｜2026-10-26 DSH 复查：撤回 docs/GSnFPipe系统设计与指导文档/ 下命名不合规的冗余镜像副本，恢复本表 drift 2 + docs-only 6 口径。",
   "entries": [
     {
+      "path": "操作文档/任务书_cross_AS2收口与64KiB双板联验_2026-12-13.md",
+      "kind": "docs-only",
+      "reason": "EIF 下一轮上板原始工单，随仓库版本、发送脚本及 Issue 引用同一 Git 提交。用户指定 FPGA 工程和工件保存在 D 盘。",
+      "since": "2026-12-13"
+    },
+    {
       "path": "README.md",
       "kind": "drift",
       "reason": "docs/README.md 是仓库侧重写过的文档索引（2026-11-27 重写：标题改为「EIF 文档索引」，目录地图只列 docs/ 实际子目录并单列「只在 vault、不在镜像」目录，全量索引按磁盘重建为 99 篇（口径 = 除任意 README.md 外的全部 .md），里程碑表补 2026-11 双板行），与 vault 根 README（vault 目录索引 + 里程碑状态表）定位不同 ⇒ 非线性镜像漂移：docs 侧 269 行 vs vault 侧 115 行（2026-11-27 复查）。",
