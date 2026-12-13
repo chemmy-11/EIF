@@ -1,0 +1,26 @@
+#-----------------------------------------------------------
+# xsim v2023.1 (64-bit)
+# SW Build 3865809 on Sun May  7 15:05:29 MDT 2023
+# IP Build 3864474 on Sun May  7 20:36:21 MDT 2023
+# SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
+# Start of session at: Sun Dec 13 11:58:30 2026
+# Process ID: 10448
+# Current directory: D:/FPGA/.tmp/as12_20261213/simport/fixed
+# Command line: xsim.exe -mode tcl -source {xsim.dir/fixed_sim/xsim_script.tcl}
+# Log file: D:/FPGA/.tmp/as12_20261213/simport/fixed/xsim.log
+# Journal file: D:/FPGA/.tmp/as12_20261213/simport/fixed\xsim.jou
+# Running On: Xuegulin, OS: Windows, CPU Frequency: 2419 MHz, CPU Physical cores: 16, Host memory: 16890 MB
+#-----------------------------------------------------------
+source xsim.dir/fixed_sim/xsim_script.tcl
+# xsim {fixed_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+T1 PASS clean frame accepted
+T2 PASS stray-beat case: accepts+1 (want 1)
+T3 PASS self-heal accepted
+T4 PASS back-to-back frames accepted
+TB_RX_IPV4 errors=0 rejected=0 accepts=5
+TB_RX_IPV4: PASS
+$finish called at time : 1299200 ps : File "D:/FPGA/.tmp/as12_20261213/simport/fixed/tb_rx_ipv4.sv" Line 131
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 11:58:32 2026...

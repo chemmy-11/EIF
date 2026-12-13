@@ -1,0 +1,10 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/.tmp/as12_20261213/ackfix/fixed/ack_path_fixed.sv" into library work
+INFO: [VRFC 10-311] analyzing module ack_path
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/.tmp/as12_20261213/ackfix/fixed/frame_slots.sv" into library work
+INFO: [VRFC 10-311] analyzing module frame_slots
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/.tmp/as12_20261213/ackfix/fixed/relay3_rewrap.v" into library work
+INFO: [VRFC 10-311] analyzing module relay3_rewrap
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/FPGA/.tmp/as12_20261213/ackfix/fixed/tb_ack_path.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_ack_path
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "D:/Xilinx/Vivado/2023.1/data/verilog/src/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl

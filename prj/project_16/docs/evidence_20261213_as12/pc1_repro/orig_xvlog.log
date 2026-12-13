@@ -1,0 +1,4 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/FPGA/.tmp/as12_20261213/simport/orig/rx_ipv4.sv" into library work
+INFO: [VRFC 10-311] analyzing module rx_ipv4
+INFO: [VRFC 10-2263] Analyzing Verilog file "D:/FPGA/.tmp/as12_20261213/simport/orig/tb_rx_ipv4.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_rx_ipv4

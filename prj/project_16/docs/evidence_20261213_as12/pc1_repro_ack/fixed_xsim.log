@@ -1,0 +1,30 @@
+#-----------------------------------------------------------
+# xsim v2023.1 (64-bit)
+# SW Build 3865809 on Sun May  7 15:05:29 MDT 2023
+# IP Build 3864474 on Sun May  7 20:36:21 MDT 2023
+# SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
+# Start of session at: Sun Dec 13 12:01:02 2026
+# Process ID: 7456
+# Current directory: D:/FPGA/.tmp/as12_20261213/ackfix/fixed
+# Command line: xsim.exe -mode tcl -source {xsim.dir/simack/xsim_script.tcl}
+# Log file: D:/FPGA/.tmp/as12_20261213/ackfix/fixed/xsim.log
+# Journal file: D:/FPGA/.tmp/as12_20261213/ackfix/fixed\xsim.jou
+# Running On: Xuegulin, OS: Windows, CPU Frequency: 2419 MHz, CPU Physical cores: 16, Host memory: 16890 MB
+#-----------------------------------------------------------
+source xsim.dir/simack/xsim_script.tcl
+# xsim {simack} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Info: [XPM_MEMORY 20-1] MEMORY_PRIMITIVE (0) instructs Vivado Synthesis to choose the memory primitive type. Depending on their values, other XPM_MEMORY parameters may preclude the choice of certain memory primitive types. Review XPM_MEMORY documentation and parameter values to understand any limitations, or set MEMORY_PRIMITIVE to a different value. tb_ack_path.dut.slots.descriptors.\gnuram_async_fifo.xpm_fifo_base_inst .\gen_sdpram.xpm_memory_base_inst .config_drc
+Time: 1 ps  Iteration: 0  Process: /tb_ack_path/dut/slots/descriptors/gnuram_async_fifo.xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/Initial304_44  Scope: tb_ack_path.dut.slots.descriptors.\gnuram_async_fifo.xpm_fifo_base_inst .\gen_sdpram.xpm_memory_base_inst .config_drc  File: D:\Xilinx\Vivado\2023.1\data/ip/xpm/xpm_memory/hdl/xpm_memory.sv Line: 508
+T1 clean80B PASS accepts+1 rejects+0
+T2 stray-beat PASS accepts+1 rejects+0
+T3 self-heal PASS accepts+1 rejects+0
+T4 back-to-back PASS accepts+2 rejects+0
+N1 half-tail PASS accepts+0 rejects+1
+N2 nine-beats PASS accepts+0 rejects+1
+TB_ACK_PATH errors=0 accepted=5 rejected=2 overflow=0
+TB_ACK_PATH: PASS
+$finish called at time : 1107200 ps : File "D:/FPGA/.tmp/as12_20261213/ackfix/fixed/tb_ack_path.sv" Line 155
+exit
+INFO: [Common 17-206] Exiting xsim at Sun Dec 13 12:01:04 2026...
