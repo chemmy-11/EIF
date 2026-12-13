@@ -1,0 +1,14 @@
+﻿reference (PC1 TX) : 252 B, 32 beats
+peer      (C  RX) : 252 B, 32 beats
+ip_total_length: ref=252 peer=252
+gpp2_magic: ref=b'GPP2' peer=b'GPP2'
+kind/dir/flags byte33..35: ref=010200 peer=010200
+
+byte_diffs = 0 (over 252 common bytes) [IP ID masked]
+
+keep_sequence_match = True
+
+VERDICT = IDENTICAL
+=> relay C side received exactly what the source transmitted.
+   A rejection at C is therefore NOT a byte/framing defect; it points at
+   rx_ipv4 parser state (beat/good not reset per frame) or enable/link_up.

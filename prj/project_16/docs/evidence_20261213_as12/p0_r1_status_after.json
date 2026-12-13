@@ -1,0 +1,158 @@
+{
+  "run": "AS12_P0_R1",
+  "ports": {
+    "A": "COM6",
+    "B": "COM7"
+  },
+  "status": {
+    "A/SRC": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 1,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "B/RELAY": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 1
+    },
+    "B/OUT": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 1
+    }
+  },
+  "events": {
+    "A": [
+      {
+        "cursor": 1,
+        "event": "ARM",
+        "tick": 129816625912,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "SRC",
+        "slots_used": 0,
+        "error": "0"
+      },
+      {
+        "cursor": 2,
+        "event": "OPEN",
+        "tick": 129819196335,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "SRC",
+        "slots_used": 0,
+        "error": "0"
+      },
+      {
+        "cursor": 3,
+        "event": "EXPIRE",
+        "tick": 130287946335,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "SRC",
+        "slots_used": 0,
+        "error": "0"
+      },
+      {
+        "cursor": 4,
+        "event": "CLOSE",
+        "tick": 130293127177,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "SRC",
+        "slots_used": 0,
+        "error": "0"
+      },
+      {
+        "cursor": 5,
+        "event": "OPEN",
+        "tick": 130360531877,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "SRC",
+        "slots_used": 0,
+        "error": "0"
+      },
+      {
+        "cursor": 6,
+        "event": "CLOSE",
+        "tick": 130365182656,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "SRC",
+        "slots_used": 0,
+        "error": "0"
+      }
+    ],
+    "B": [
+      {
+        "cursor": 1,
+        "event": "ARM",
+        "tick": 129530342721,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "RELAY",
+        "slots_used": 0,
+        "error": "0"
+      },
+      {
+        "cursor": 2,
+        "event": "OPEN",
+        "tick": 129535314733,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "RELAY",
+        "slots_used": 0,
+        "error": "0"
+      },
+      {
+        "cursor": 3,
+        "event": "CLOSE",
+        "tick": 130009139672,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "RELAY",
+        "slots_used": 0,
+        "error": "0"
+      },
+      {
+        "cursor": 4,
+        "event": "CLOSE",
+        "tick": 130078858965,
+        "clock_hz": 156250000,
+        "transfer_id": 9,
+        "fragment_id": 4294967295,
+        "queue": "RELAY",
+        "slots_used": 0,
+        "error": "0"
+      }
+    ]
+  }
+}

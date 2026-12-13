@@ -1,0 +1,10 @@
+{"time_ns":107637274623400,"event":"tx","port":"COM6","wire":"S0C1|A|G1|IDENTIFY|1|PING|-|960D9DE1\n","planned_ns":0,"sent_ns":107637274443000}
+{"time_ns":107637283089300,"event":"rx","port":"COM6","arrival_ns":107637283066900,"wire":"S0C1|A|G1|IDENTIFY|1|RESULT|S0C1|5D0BF94E\n"}
+{"time_ns":107637283430400,"event":"identity","port":"COM6","board":"A","gate":"G1"}
+{"time_ns":107637284041900,"event":"tx","port":"COM6","wire":"S0C1|A|G1|STATUS|2|STATUS|-|1184DFCA\n","planned_ns":0,"sent_ns":107637283716400}
+{"time_ns":107637295000400,"event":"rx","port":"COM6","arrival_ns":107637294967900,"wire":"S0C1|A|G1|STATUS|2|RESULT|0,156250000,0,128,262144,0,1,1,0|B654398A\n"}
+{"time_ns":107637296412600,"event":"tx","port":"COM7","wire":"S0C1|B|G2|IDENTIFY|3|PING|-|4E06B175\n","planned_ns":0,"sent_ns":107637296224600}
+{"time_ns":107637304741100,"event":"rx","port":"COM7","arrival_ns":107637304719700,"wire":"S0C1|B|G2|IDENTIFY|3|RESULT|S0C1|D6DDC8EE\n"}
+{"time_ns":107637305153000,"event":"identity","port":"COM7","board":"B","gate":"G2"}
+{"time_ns":107637305791900,"event":"tx","port":"COM7","wire":"S0C1|B|G2|STATUS|4|STATUS|-|86B48464\n","planned_ns":0,"sent_ns":107637305616800}
+{"time_ns":107637316992100,"event":"rx","port":"COM7","arrival_ns":107637316950200,"wire":"S0C1|B|G2|STATUS|4|RESULT|0,156250000,0,128,262144,0,1,0,0|7E3FC629\n"}

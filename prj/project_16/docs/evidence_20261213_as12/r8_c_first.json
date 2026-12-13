@@ -1,0 +1,148 @@
+{
+  "tool": "as12_p0_inject",
+  "mode": "frozen-injection",
+  "run": "AS12_P0_R8",
+  "case": "BWD_100B",
+  "transfer_id": 9,
+  "data_frames": 1,
+  "ipv4_bytes": 180,
+  "policy": "E2E",
+  "self": "10.10.0.1:47001",
+  "peer": "10.10.0.2:47001",
+  "started": "2026-12-13T11:06:45+0800",
+  "vectors": {
+    "dir": "D:\\GPP2_A2_110265b\\results\\raw\\20261116_bgroup_final_implementation_v1\\j0\\test_vectors\\BWD_100B",
+    "expected_payload_sha256": "bce0aff19cf5aa6a7469a30d61d04e4376e4bbf6381052ee9e7f33925c954d52",
+    "expected_payload_bytes": 100,
+    "meta": {
+      "kind": 1,
+      "kind_name": "META",
+      "direction": "BWD",
+      "run_id": "J0_TRIAL_VECTORS",
+      "step": 1,
+      "microbatch": 0,
+      "transfer_id": 9,
+      "segment_index": 4294967295,
+      "segment_count": 1,
+      "payload_len": 172,
+      "crc32": "488D83A3",
+      "total_len": 224,
+      "file_bytes": 224
+    },
+    "data": [
+      {
+        "kind": 2,
+        "kind_name": "DATA",
+        "direction": "BWD",
+        "run_id": "J0_TRIAL_VECTORS",
+        "step": 1,
+        "microbatch": 0,
+        "transfer_id": 9,
+        "segment_index": 0,
+        "segment_count": 1,
+        "payload_len": 100,
+        "crc32": "8B972DEA",
+        "total_len": 152,
+        "file_bytes": 152
+      }
+    ]
+  },
+  "checks": {
+    "meta_ack_received": false
+  },
+  "ports": {
+    "A": "COM6",
+    "B": "COM7"
+  },
+  "status_before": {
+    "A/SRC": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "B/RELAY": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "B/OUT": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    }
+  },
+  "arm": {
+    "A": "Applied(tick=459973780927, clock_hz=156250000, active=False, planned_ns=0, sent_ns=110192352459800, received_ns=110192362926700, applied_ns=110192368441700)",
+    "B": "Applied(tick=25546749654, clock_hz=156250000, active=False, planned_ns=0, sent_ns=110192352665200, received_ns=110192363089800, applied_ns=110192368854200)"
+  },
+  "meta_gate": {
+    "A": "Applied(tick=460023370889, clock_hz=156250000, active=True, planned_ns=0, sent_ns=110192669825200, received_ns=110192680334100, applied_ns=110192685796800)",
+    "B": "Applied(tick=25598864939, clock_hz=156250000, active=True, planned_ns=0, sent_ns=110192686187000, received_ns=110192696696800, applied_ns=110192702258200)"
+  },
+  "meta_sends": [
+    {
+      "shot": 1,
+      "sent_ns": 110194204385300,
+      "ack": null,
+      "seen": [],
+      "latency_ms": null
+    }
+  ],
+  "meta_ack": null,
+  "meta_seen": [],
+  "narrow_test": true,
+  "status_after": {
+    "A/SRC": {
+      "active": 1,
+      "clock_hz": 156250000,
+      "remaining_ticks": 1414777145,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 1,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "B/RELAY": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 1
+    },
+    "B/OUT": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 1
+    }
+  },
+  "verdict": "META_ONLY_DONE"
+}

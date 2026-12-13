@@ -1,0 +1,107 @@
+{
+  "warm_run": "AS12_WU_R1",
+  "real_run": "AS12_P0_R7",
+  "meta": {
+    "kind": 1,
+    "kind_name": "META",
+    "run_id": "J0_TRIAL_VECTORS",
+    "transfer_id": 9,
+    "segment_index": 4294967295,
+    "segment_count": 1,
+    "payload_len": 172,
+    "bytes": 224
+  },
+  "phases": {
+    "baseline": {
+      "A/SRC": {
+        "active": 0,
+        "clock_hz": 156250000,
+        "remaining_ticks": 0,
+        "free_slots": 128,
+        "free_bytes": 262144,
+        "peak_slots": 0,
+        "ddr_ready": 1,
+        "link_ready": 1,
+        "error_flags": 0
+      },
+      "B/RELAY": {
+        "active": 0,
+        "clock_hz": 156250000,
+        "remaining_ticks": 0,
+        "free_slots": 128,
+        "free_bytes": 262144,
+        "peak_slots": 0,
+        "ddr_ready": 1,
+        "link_ready": 1,
+        "error_flags": 0
+      }
+    },
+    "warm_arm": "Applied(tick=386395138590, clock_hz=156250000, active=False, planned_ns=0, sent_ns=109721455741000, received_ns=109721466312500, applied_ns=109721471757200)",
+    "warm_gate": "Applied(tick=386397709004, clock_hz=156250000, active=True, planned_ns=0, sent_ns=109721472296400, received_ns=109721482719400, applied_ns=109721488293300)",
+    "warm_rx": [],
+    "warm_close": "Applied(tick=386683348378, clock_hz=156250000, active=False, planned_ns=0, sent_ns=109723300891300, received_ns=109723310645400, applied_ns=109723316366700)",
+    "after_warm_A": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 1,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "after_warm_B": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "warm_reset": "Applied(tick=386752593186, clock_hz=156250000, active=False, planned_ns=0, sent_ns=109723743795100, received_ns=109723753764700, applied_ns=109723759553100)",
+    "real_arm": {
+      "A": "Applied(tick=386855312788, clock_hz=156250000, active=False, planned_ns=0, sent_ns=109724400802500, received_ns=109724411343600, applied_ns=109724416879700)",
+      "B": "Applied(tick=21745468387, clock_hz=156250000, active=False, planned_ns=0, sent_ns=109724401005000, received_ns=109724411452400, applied_ns=109724416994100)"
+    },
+    "real_gate": {
+      "A": "Applied(tick=386904890589, clock_hz=156250000, active=True, planned_ns=0, sent_ns=109724718091500, received_ns=109724728617400, applied_ns=109724734298900)",
+      "B": "Applied(tick=21797628235, clock_hz=156250000, active=True, planned_ns=0, sent_ns=109724734807000, received_ns=109724745353500, applied_ns=109724750934900)"
+    },
+    "real_rx": [],
+    "after_real_A": {
+      "active": 1,
+      "clock_hz": 156250000,
+      "remaining_ticks": 1557033268,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 1,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "after_real_B": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 1,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 1
+    }
+  },
+  "warm_no_fault": true,
+  "ack_count": 0,
+  "checks": {
+    "warm_frame_did_not_latch_fault": true,
+    "real_frame_received_ack": false,
+    "b_still_healthy_after_real": false,
+    "a_src_reports_clean": true
+  },
+  "verdict": "WARMUP_OK_REAL_REJECTED"
+}

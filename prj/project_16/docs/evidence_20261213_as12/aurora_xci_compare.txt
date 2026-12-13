@@ -1,0 +1,28 @@
+﻿PARAM                   A-link(X1Y11)   C-link(X1Y10)   same?
+--------------------------------------------------------------------------
+CHANNEL_ENABLE          X1Y11           X1Y10           DIFF
+C_AURORA_LANES          1               1               OK
+C_LANE_WIDTH            4               4               OK
+C_LINE_RATE             10              10              OK
+C_REFCLK_FREQUENCY      156.25          156.25          OK
+INTERFACE_MODE          Framing         Framing         OK
+FLOW_MODE               None            None            OK
+DATAFLOW_CONFIG         Duplex          Duplex          OK
+C_USER_INTERFACE        axi4_stream     axi4_stream     OK
+CRC_MODE                false           false           OK
+C_USE_BYTESWAP          false           false           OK
+C_NFC                   false           false           OK
+C_UFC                   false           false           OK
+C_STREAM                false           false           OK
+C_GT_TYPE               GTH             GTH             OK
+C_REMWIDHT              2               2               OK
+--------------------------------------------------------------------------
+DATA_PATH_AND_FRAMING_IDENTICAL = False
+total_params_compared = 16
+params_differing_overall = 6
+  CHANNEL_ENABLE: A=X1Y11  C=X1Y10
+  COMPONENT_NAME: A=aurora_64b66b_0  C=aurora_64b66b_2
+  C_START_LANE: A=X1Y11  C=X1Y10
+  OUTPUTDIR: A=../../vivado/prj15.gen/sources_1/ip/aurora_64b66b_0  C=../../vivado/prj15.gen/sources_1/ip/aurora_64b66b_2
+  RX_MASTER_CHANNEL: A=X1Y11  C=X1Y10
+  TX_MASTER_CHANNEL: A=X1Y11  C=X1Y10

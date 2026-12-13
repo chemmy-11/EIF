@@ -1,0 +1,7 @@
+{"time_ns":107381764454100,"event":"tx","port":"COM6","wire":"S0C1|A|G1|IDENTIFY|1|PING|-|960D9DE1\n","planned_ns":0,"sent_ns":107381764338100}
+{"time_ns":107381772861400,"event":"rx","port":"COM6","arrival_ns":107381772784800,"wire":"S0C1|A|G1|IDENTIFY|1|RESULT|S0C1|5D0BF94E\n"}
+{"time_ns":107381773539800,"event":"identity","port":"COM6","board":"A","gate":"G1"}
+{"time_ns":107381774137300,"event":"tx","port":"COM6","wire":"S0C1|A|G1|STATUS|2|STATUS|-|1184DFCA\n","planned_ns":0,"sent_ns":107381773927100}
+{"time_ns":107381785998100,"event":"rx","port":"COM6","arrival_ns":107381785421400,"wire":"S0C1|A|G1|STATUS|2|RESULT|0,156250000,0,128,262144,0,1,1,0|B654398A\n"}
+{"time_ns":107381787284800,"event":"tx","port":"COM7","wire":"S0C1|B|G2|IDENTIFY|3|PING|-|4E06B175\n","planned_ns":0,"sent_ns":107381787190000}
+{"time_ns":107382543198400,"event":"timeout","port":"COM7","key":["B","G2","IDENTIFY",3],"verb":"PING"}

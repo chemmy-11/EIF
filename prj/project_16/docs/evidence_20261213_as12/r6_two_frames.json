@@ -1,0 +1,155 @@
+{
+  "tool": "as12_p0_inject",
+  "mode": "frozen-injection",
+  "run": "AS12_P0_R6",
+  "case": "BWD_100B",
+  "transfer_id": 9,
+  "data_frames": 1,
+  "ipv4_bytes": 180,
+  "policy": "E2E",
+  "self": "10.10.0.1:47001",
+  "peer": "10.10.0.2:47001",
+  "started": "2026-12-13T10:55:03+0800",
+  "vectors": {
+    "dir": "D:\\GPP2_A2_110265b\\results\\raw\\20261116_bgroup_final_implementation_v1\\j0\\test_vectors\\BWD_100B",
+    "expected_payload_sha256": "bce0aff19cf5aa6a7469a30d61d04e4376e4bbf6381052ee9e7f33925c954d52",
+    "expected_payload_bytes": 100,
+    "meta": {
+      "kind": 1,
+      "kind_name": "META",
+      "direction": "BWD",
+      "run_id": "J0_TRIAL_VECTORS",
+      "step": 1,
+      "microbatch": 0,
+      "transfer_id": 9,
+      "segment_index": 4294967295,
+      "segment_count": 1,
+      "payload_len": 172,
+      "crc32": "488D83A3",
+      "total_len": 224,
+      "file_bytes": 224
+    },
+    "data": [
+      {
+        "kind": 2,
+        "kind_name": "DATA",
+        "direction": "BWD",
+        "run_id": "J0_TRIAL_VECTORS",
+        "step": 1,
+        "microbatch": 0,
+        "transfer_id": 9,
+        "segment_index": 0,
+        "segment_count": 1,
+        "payload_len": 100,
+        "crc32": "8B972DEA",
+        "total_len": 152,
+        "file_bytes": 152
+      }
+    ]
+  },
+  "checks": {
+    "meta_ack_received": false
+  },
+  "ports": {
+    "A": "COM6",
+    "B": "COM7"
+  },
+  "status_before": {
+    "A/SRC": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "B/RELAY": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "B/OUT": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    }
+  },
+  "arm": {
+    "A": "Applied(tick=346831409304, clock_hz=156250000, active=False, planned_ns=0, sent_ns=109468251602200, received_ns=109468261916000, applied_ns=109468267382600)",
+    "B": "Applied(tick=59077854167, clock_hz=156250000, active=False, planned_ns=0, sent_ns=109468251793900, received_ns=109468262121900, applied_ns=109468267573400)"
+  },
+  "meta_gate": {
+    "A": "Applied(tick=346881023556, clock_hz=156250000, active=True, planned_ns=0, sent_ns=109468569131700, received_ns=109468579405800, applied_ns=109468584801100)",
+    "B": "Applied(tick=59129957307, clock_hz=156250000, active=True, planned_ns=0, sent_ns=109468585245600, received_ns=109468595538600, applied_ns=109468600944100)"
+  },
+  "meta_sends": [
+    {
+      "shot": 1,
+      "sent_ns": 109471602228700,
+      "ack": null,
+      "seen": [],
+      "latency_ms": null
+    },
+    {
+      "shot": 2,
+      "sent_ns": 109474763127900,
+      "ack": null,
+      "seen": [],
+      "latency_ms": null
+    }
+  ],
+  "meta_ack": null,
+  "meta_seen": [],
+  "narrow_test": true,
+  "status_after": {
+    "A/SRC": {
+      "active": 1,
+      "clock_hz": 156250000,
+      "remaining_ticks": 843758680,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 1,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "B/RELAY": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 1
+    },
+    "B/OUT": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 1
+    }
+  },
+  "verdict": "META_ONLY_DONE"
+}

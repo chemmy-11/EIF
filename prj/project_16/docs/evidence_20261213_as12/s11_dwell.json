@@ -1,0 +1,127 @@
+{
+  "run": "AS12_S11_R1",
+  "case": "BWD_100B",
+  "meta": {
+    "kind": 1,
+    "run_id": "J0_TRIAL_VECTORS",
+    "transfer_id": 9,
+    "segment_index": 4294967295,
+    "segment_count": 1,
+    "payload_len": 172,
+    "bytes": 224
+  },
+  "gates_opened": false,
+  "phase": {
+    "baseline": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "armed": {
+      "active": 0,
+      "clock_hz": 156250000,
+      "remaining_ticks": 0,
+      "free_slots": 128,
+      "free_bytes": 262144,
+      "peak_slots": 0,
+      "ddr_ready": 1,
+      "link_ready": 1,
+      "error_flags": 0
+    },
+    "dwell": [
+      {
+        "active": 0,
+        "clock_hz": 156250000,
+        "remaining_ticks": 0,
+        "free_slots": 127,
+        "free_bytes": 260096,
+        "peak_slots": 1,
+        "ddr_ready": 1,
+        "link_ready": 1,
+        "error_flags": 0
+      },
+      {
+        "active": 0,
+        "clock_hz": 156250000,
+        "remaining_ticks": 0,
+        "free_slots": 127,
+        "free_bytes": 260096,
+        "peak_slots": 1,
+        "ddr_ready": 1,
+        "link_ready": 1,
+        "error_flags": 0
+      },
+      {
+        "active": 0,
+        "clock_hz": 156250000,
+        "remaining_ticks": 0,
+        "free_slots": 127,
+        "free_bytes": 260096,
+        "peak_slots": 1,
+        "ddr_ready": 1,
+        "link_ready": 1,
+        "error_flags": 0
+      },
+      {
+        "active": 0,
+        "clock_hz": 156250000,
+        "remaining_ticks": 0,
+        "free_slots": 127,
+        "free_bytes": 260096,
+        "peak_slots": 1,
+        "ddr_ready": 1,
+        "link_ready": 1,
+        "error_flags": 0
+      },
+      {
+        "active": 0,
+        "clock_hz": 156250000,
+        "remaining_ticks": 0,
+        "free_slots": 127,
+        "free_bytes": 260096,
+        "peak_slots": 1,
+        "ddr_ready": 1,
+        "link_ready": 1,
+        "error_flags": 0
+      },
+      {
+        "active": 0,
+        "clock_hz": 156250000,
+        "remaining_ticks": 0,
+        "free_slots": 127,
+        "free_bytes": 260096,
+        "peak_slots": 1,
+        "ddr_ready": 1,
+        "link_ready": 1,
+        "error_flags": 0
+      }
+    ]
+  },
+  "arm": "Applied(tick=449098348485, clock_hz=156250000, active=False, planned_ns=0, sent_ns=110122750501100, received_ns=110122761173800, applied_ns=110122766836500)",
+  "tx_ns": 110122782180900,
+  "unexpected_rx": null,
+  "occupancy_samples": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "peak_slots": 1,
+  "checks": {
+    "write_occupied_a_slot": true,
+    "occupancy_reached_reserved_frames": true,
+    "no_new_frame_started": true,
+    "no_error_flags": true,
+    "free_slots_never_negative": true,
+    "no_ack_while_gate_closed": true
+  },
+  "verdict": "PASS_SOURCE_SIDE"
+}
